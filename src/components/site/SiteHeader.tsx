@@ -23,7 +23,7 @@ export default function SiteHeader() {
             <Flower2 className="h-5 w-5" />
           </span>
           <span className="font-serif text-lg font-semibold leading-none text-brand-900">
-            TPI সনাতনী
+            TGPI সনাতনী
             <span className="block text-[11px] font-normal tracking-widest text-gold-deep">
               COMMUNITY
             </span>

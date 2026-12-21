@@ -17,7 +17,7 @@ import { listGalleryMedia } from "@/lib/db/gallery";
 export const metadata: Metadata = {
   title: "সরস্বতী পূজা",
   description:
-    "টিপিআই সনাতনী কমিউনিটির সরস্বতী পূজার তথ্য, আয়োজন ও স্বেচ্ছাসেবক নিবন্ধন।",
+    "টিজিপিআই সনাতনী কমিউনিটির সরস্বতী পূজার তথ্য, আয়োজন ও স্বেচ্ছাসেবক নিবন্ধন।",
 };
 
 async function PujaGallery() {

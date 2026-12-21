@@ -52,8 +52,8 @@ export function CommunityComments({ comments }: { comments: MemberComment[] }) {
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white md:text-base">
             {bn
-              ? "টিপিআই সনাতনী পরিবারের সদস্যরা আমাদের ওয়েবসাইট সম্পর্কে যা লিখেছেন।"
-              : "What the members of the TPI Sonatoni family wrote about our website."}
+              ? "টিজিপিআই সনাতনী পরিবারের সদস্যরা আমাদের ওয়েবসাইট সম্পর্কে যা লিখেছেন।"
+              : "What the members of the TGPI Sonatoni family wrote about our website."}
           </p>
         </header>
 

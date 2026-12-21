@@ -2,16 +2,16 @@ export type Localized = { bn: string; en: string };
 
 export const siteConfig = {
   name: {
-    bn: "টিপিআই সনাতনী কমিউনিটি",
-    en: "TPI Sanatani Community",
+    bn: "টিজিপিআই সনাতনী কমিউনিটি",
+    en: "TGPI Sanatani Community",
   } satisfies Localized,
   institute: {
     bn: "ঠাকুরগাঁও সরকারি পলিটেকনিক ইনস্টিটিউট",
     en: "Thakurgaon Government Polytechnic Institute",
   } satisfies Localized,
   description: {
-    bn: "টিপিআই সনাতনী কমিউনিটির অফিসিয়াল ওয়েবসাইট",
-    en: "Official website of the TPI Sanatani Community",
+    bn: "টিজিপিআই সনাতনী কমিউনিটির অফিসিয়াল ওয়েবসাইট",
+    en: "Official website of the TGPI Sanatani Community",
   } satisfies Localized,
 
   /** Fixed on purpose: a runtime `new Date()` is not allowed in prerendered components. */

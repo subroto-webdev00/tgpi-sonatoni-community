@@ -4,7 +4,7 @@ import AdminShell from "@/components/admin/AdminShell";
 
 export const metadata: Metadata = {
   title: {
-    default: "অ্যাডমিন প্যানেল | TPI Sanatani Community",
+    default: "অ্যাডমিন প্যানেল | TGPI Sanatani Community",
     template: "%s | অ্যাডমিন প্যানেল",
   },
   // Keep the whole admin area out of search engines.

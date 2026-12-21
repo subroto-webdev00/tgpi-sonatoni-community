@@ -54,7 +54,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <Link href="/admin" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <LogoMark className="size-9" />
             <span className="font-bold leading-tight text-white">
-              TPI সনাতনী
+              TGPI সনাতনী
               <span className="block text-xs font-normal text-gold-300">অ্যাডমিন প্যানেল</span>
             </span>
           </Link>

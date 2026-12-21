@@ -16,7 +16,7 @@ export const home = {
   ],
 
   hero: {
-    title: l("টিপিআই সনাতনী কমিউনিটিতে স্বাগতম", "Welcome to TPI Sanatani Community"),
+    title: l("টিজিপিআই সনাতনী কমিউনিটিতে স্বাগতম", "Welcome to TGPI Sanatani Community"),
     tagline: l(
       "ঐক্য, শ্রদ্ধা ও সেবার বন্ধনে সনাতনী শিক্ষার্থীদের একসাথে পথচলা",
       "Walking together in unity, respect and service",
@@ -28,8 +28,8 @@ export const home = {
     eyebrow: l("আমাদের সম্পর্কে", "About Us"),
     title: l("আমাদের কমিউনিটি", "Our Community"),
     intro: l(
-      "টিপিআই সনাতনী কমিউনিটি ঠাকুরগাঁও সরকারি পলিটেকনিক ইনস্টিটিউটের সনাতনী শিক্ষার্থীদের পারস্পরিক সহযোগিতার একটি প্ল্যাটফর্ম। এখানে আমরা ধর্মীয় ও সাংস্কৃতিক ঐতিহ্য চর্চা করি, একে অপরের পাশে দাঁড়াই এবং ক্যাম্পাস জীবনকে আরও অর্থবহ করে তুলি।",
-      "TPI Sanatani Community is a platform of mutual support for the Sanatani students of Thakurgaon Government Polytechnic Institute. Here we practise our religious and cultural heritage, stand by one another and make campus life more meaningful.",
+      "টিজিপিআই সনাতনী কমিউনিটি ঠাকুরগাঁও সরকারি পলিটেকনিক ইনস্টিটিউটের সনাতনী শিক্ষার্থীদের পারস্পরিক সহযোগিতার একটি প্ল্যাটফর্ম। এখানে আমরা ধর্মীয় ও সাংস্কৃতিক ঐতিহ্য চর্চা করি, একে অপরের পাশে দাঁড়াই এবং ক্যাম্পাস জীবনকে আরও অর্থবহ করে তুলি।",
+      "TGPI Sanatani Community is a platform of mutual support for the Sanatani students of Thakurgaon Government Polytechnic Institute. Here we practise our religious and cultural heritage, stand by one another and make campus life more meaningful.",
     ),
     mission: {
       title: l("আমাদের লক্ষ্য", "Our Mission"),
@@ -287,12 +287,12 @@ export const home = {
     titleFirst: l("কমিটির", "Committee"),
     titleHighlight: l("সদস্যবৃন্দ", "Members"),
     description: l(
-      "টিপিআই সনাতনী কমিউনিটির সার্বিক কার্যক্রম পরিচালনার জন্য নির্বাচিত কমিটি।",
-      "The committee chosen to run the overall activities of TPI Sanatani Community.",
+      "টিজিপিআই সনাতনী কমিউনিটির সার্বিক কার্যক্রম পরিচালনার জন্য নির্বাচিত কমিটি।",
+      "The committee chosen to run the overall activities of TGPI Sanatani Community.",
     ),
     intro: l(
-      "টিপিআই সনাতনী কমিউনিটি কমিটি হলো ইনস্টিটিউটের সনাতনী শিক্ষার্থীদের প্রতিনিধিত্বকারী একটি নির্বাচিত দল। কমিটি কমিউনিটির সিদ্ধান্ত গ্রহণ, আয়-ব্যয়ের স্বচ্ছ হিসাব এবং সকল অনুষ্ঠান সুশৃঙ্খলভাবে আয়োজনের দায়িত্ব পালন করে।",
-      "The TPI Sanatani Community committee is an elected team that represents the Sanatani students of the institute. It takes community decisions, keeps transparent records of income and spending, and organises every event in an orderly way.",
+      "টিজিপিআই সনাতনী কমিউনিটি কমিটি হলো ইনস্টিটিউটের সনাতনী শিক্ষার্থীদের প্রতিনিধিত্বকারী একটি নির্বাচিত দল। কমিটি কমিউনিটির সিদ্ধান্ত গ্রহণ, আয়-ব্যয়ের স্বচ্ছ হিসাব এবং সকল অনুষ্ঠান সুশৃঙ্খলভাবে আয়োজনের দায়িত্ব পালন করে।",
+      "The TGPI Sanatani Community committee is an elected team that represents the Sanatani students of the institute. It takes community decisions, keeps transparent records of income and spending, and organises every event in an orderly way.",
     ),
     dutiesTitle: l("কমিটির দায়িত্ব", "Responsibilities"),
     duties: [
@@ -411,8 +411,8 @@ export const home = {
     titleFirst: l("আমাদের পরিবা", "Become Part of Our Fam"),
     titleHighlight: l("রের অংশ হোন", "ily"),
     description: l(
-      "টিপিআই সনাতনী কমিউনিটির সদস্য হয়ে ঐক্য, সংস্কৃতি ও সহযোগিতার এই পথচলায় আমাদের সঙ্গী হোন। আমাদের গ্রুপে যুক্ত হয়ে সব আপডেট ও আয়োজনের খবর পান।",
-      "Join the TPI Sanatani Community and walk with us on this journey of unity, culture and cooperation. Connect with our groups to get every update and event news.",
+      "টিজিপিআই সনাতনী কমিউনিটির সদস্য হয়ে ঐক্য, সংস্কৃতি ও সহযোগিতার এই পথচলায় আমাদের সঙ্গী হোন। আমাদের গ্রুপে যুক্ত হয়ে সব আপডেট ও আয়োজনের খবর পান।",
+      "Join the TGPI Sanatani Community and walk with us on this journey of unity, culture and cooperation. Connect with our groups to get every update and event news.",
     ),
     facebook: l("ফেসবুক গ্রুপ", "Facebook Group"),
     messenger: l("মেসেঞ্জার গ্রুপ", "Messenger Group"),
@@ -452,8 +452,8 @@ export const home = {
     formSubmit: l("রেজিস্ট্রেশন করুন", "Register"),
     formSaving: l("সংরক্ষণ হচ্ছে…", "Saving…"),
     formSuccess: l(
-      "রেজিস্ট্রেশন সফল হয়েছে। আপনি এখন টিপিআই সনাতনী পরিবারের সদস্য।",
-      "Registration successful. You are now a member of the TPI Sanatoni family.",
+      "রেজিস্ট্রেশন সফল হয়েছে। আপনি এখন টিজিপিআই সনাতনী পরিবারের সদস্য।",
+      "Registration successful. You are now a member of the TGPI Sanatoni family.",
     ),
     formDashboard: l("আপনার ড্যাশবোর্ডে যান", "Go to your dashboard"),
     formError: l(

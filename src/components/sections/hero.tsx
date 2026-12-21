@@ -48,7 +48,7 @@ export function Hero() {
   const headingLetters = Array.from(title);
   const taglineLetters = Array.from(tagline);
 
-  const firstPartText = locale === "bn" ? "টিপিআই সনাতনী" : "Welcome to";
+  const firstPartText = locale === "bn" ? "টিজিপিআই সনাতনী" : "Welcome to";
   const firstPartLength = Array.from(firstPartText).length;
 
   const [phase, setPhase] = useState<AnimationPhase>("heading");

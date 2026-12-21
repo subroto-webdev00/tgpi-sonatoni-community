@@ -11,7 +11,7 @@ import { MemberDashboard } from "@/components/member/member-dashboard";
 import { MemberLoading } from "@/components/member/member-loading";
 
 export const metadata: Metadata = {
-  title: "সদস্য ড্যাশবোর্ড | TPI Sanatani Community",
+  title: "সদস্য ড্যাশবোর্ড | TGPI Sanatani Community",
   robots: { index: false, follow: false },
 };
 

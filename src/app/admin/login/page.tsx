@@ -4,8 +4,8 @@ import { LogoMark } from "@/components/ui/logo";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: { absolute: "Admin Login | TPI Sanatani Community" },
-  description: "TPI Sanatani Community Administration",
+  title: { absolute: "Admin Login | TGPI Sanatani Community" },
+  description: "TGPI Sanatani Community Administration",
   // Keep the admin entry point out of search engines.
   robots: { index: false, follow: false },
 };
@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
                 Admin Login
               </h1>
               <p className="mt-2 text-sm text-muted">
-                TPI Sanatani Community Administration
+                TGPI Sanatani Community Administration
               </p>
             </div>
 

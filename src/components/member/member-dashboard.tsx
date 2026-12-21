@@ -117,8 +117,8 @@ export function MemberDashboard({
           </h1>
           <p className="mt-3 max-w-2xl text-primary-100">
             {bn
-              ? `আপনি এখন টিপিআই সনাতনী পরিবারের সদস্য। ${formatDate(member.createdAt, locale)} তারিখে আপনার নিবন্ধন সম্পন্ন হয়েছে।`
-              : `You are now a member of the TPI Sonatoni family. Your registration was completed on ${formatDate(member.createdAt, locale)}.`}
+              ? `আপনি এখন টিজিপিআই সনাতনী পরিবারের সদস্য। ${formatDate(member.createdAt, locale)} তারিখে আপনার নিবন্ধন সম্পন্ন হয়েছে।`
+              : `You are now a member of the TGPI Sonatoni family. Your registration was completed on ${formatDate(member.createdAt, locale)}.`}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Button href="/" variant="secondary" size="md">
