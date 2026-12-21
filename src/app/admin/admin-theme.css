@@ -1,0 +1,17 @@
+/*
+  Admin-only design tokens.
+  Scoped to `.admin-theme` so the public website styles are never touched.
+  If your public site already defines --color-primary, it is reused automatically;
+  otherwise the fallback purple below is used.
+*/
+.admin-theme {
+  --admin-primary: var(--color-primary, #5b2a86);
+  --admin-primary-dark: #451f69;
+  --admin-primary-soft: #f4eefb;
+  --admin-gold: #c9a227;
+  --admin-ink: #1f1630;
+  --admin-muted: #6b6478;
+  --admin-border: #e4dcef;
+  --admin-danger: #b42318;
+  --admin-danger-soft: #fef3f2;
+}

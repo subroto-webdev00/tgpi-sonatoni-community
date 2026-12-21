@@ -1,0 +1,52 @@
+export type Localized = { bn: string; en: string };
+
+export const siteConfig = {
+  name: {
+    bn: "টিপিআই সনাতনী কমিউনিটি",
+    en: "TPI Sanatani Community",
+  } satisfies Localized,
+  institute: {
+    bn: "ঠাকুরগাঁও সরকারি পলিটেকনিক ইনস্টিটিউট",
+    en: "Thakurgaon Government Polytechnic Institute",
+  } satisfies Localized,
+  description: {
+    bn: "টিপিআই সনাতনী কমিউনিটির অফিসিয়াল ওয়েবসাইট",
+    en: "Official website of the TPI Sanatani Community",
+  } satisfies Localized,
+
+  /** Fixed on purpose: a runtime `new Date()` is not allowed in prerendered components. */
+  copyrightYear: 2026,
+
+  // TODO: replace the placeholder contact details below with real ones.
+  contact: {
+    address: {
+      bn: "ঠাকুরগাঁও সরকারি পলিটেকনিক ইনস্টিটিউট, ঠাকুরগাঁও, বাংলাদেশ",
+      en: "Thakurgaon Government Polytechnic Institute, Thakurgaon, Bangladesh",
+    } satisfies Localized,
+    email: "student0cse11@gmail.com",
+    phone: "01902205965",
+    /** WhatsApp number that receives join requests. Digits only, with country code. */
+    whatsapp: "8801902205965",
+  },
+
+  // TODO: replace with the community's real Facebook group and Messenger group invite links.
+  links: {
+    facebookGroup: "https://www.facebook.com/groups/1177658088347727/",
+    messengerGroup: "https://m.me/j/AbYXsGUH0rj2bbiS/",
+    whatsappJoin: "https://wa.me/8801762411698",
+    volunteerMessengerGroup: "https://m.me/j/AbY08RYwqUJjNml9/",
+  },
+
+  // TODO: replace with the community's real social pages.
+  socials: [
+    { key: "facebook", label: "Facebook", href: "https://www.facebook.com/groups/1177658088347727/" },
+    { key: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
+    { key: "whatsapp", label: "WhatsApp", href: "https://wa.me/8801902205965" },
+  ],
+
+  // TODO: replace with the real developer name and link.
+  developer: {
+    name: "সুব্রত রায়",
+    href: "/#developer",
+  },
+} as const;

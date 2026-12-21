@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design system — TPI Sanatani Community
+   Premium pink identity on deep dark surfaces.
+   ========================================================================== */
+
+:root {
+  --background: #09090f;
+  --foreground: #f8fafc; /* primary text */
+  --muted: #a1a1aa; /* secondary text */
+  --border: #272333;
+}
+
+@theme inline {
+  /* Semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  /* Fonts: Atma for Bengali, Inter for English, then system fallbacks */
+  --font-sans: var(--font-atma), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-bangla: var(--font-atma), ui-sans-serif, system-ui, sans-serif;
+  --font-english: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Surfaces */
+  --color-surface: #151520;
+  --color-surface-2: #11111b;
+  --color-surface-3: #1b1b28;
+
+  /* Primary — the site's main ink. Deep at 950, bright headings at 900,
+     pink actions at 700. */
+  --color-primary-50: #151520;
+  --color-primary-100: #1b1b28;
+  --color-primary-200: #272333;
+  --color-primary-300: #6b6478;
+  --color-primary-400: #b49bc4;
+  --color-primary-500: #f472b6;
+  --color-primary-600: #f472b6;
+  --color-primary-700: #ec4899;
+  --color-primary-800: #db2777;
+  --color-primary-900: #f8fafc;
+  --color-primary-950: #09090f;
+
+  /* Accent — pink highlight (kept under the old token names) */
+  --color-gold-50: #1e1018;
+  --color-gold-100: #2c1626;
+  --color-gold-200: #3a1b2c;
+  --color-gold-300: #f9a8d4;
+  --color-gold-400: #ec4899;
+  --color-gold-500: #db2777;
+  --color-gold-600: #be185d;
+  --color-gold-700: #fbcfe8;
+  --color-gold-800: #fbcfe8;
+  --color-gold-900: #fdf2f8;
+
+  /* Blush — soft pink tints and glows */
+  --color-blush-50: #120a12;
+  --color-blush-100: #1a0f1a;
+  --color-blush-200: #2c1b2a;
+  --color-blush-300: #f9a8d4;
+  --color-blush-400: #f472b6;
+  --color-blush-500: #ec4899;
+  --color-blush-600: #db2777;
+  --color-blush-700: #f472b6;
+  --color-blush-800: #fbcfe8;
+  --color-blush-900: #fdf2f8;
+
+  /* Radii */
+  --radius-control: 0.625rem; /* buttons, inputs */
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+
+  /* Shadows — pink ambient glow on dark */
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px rgb(236 72 153 / 0.08);
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 12px 24px -8px rgb(236 72 153 / 0.18);
+  --shadow-lift: 0 10px 15px -3px rgb(0 0 0 / 0.5),
+    0 24px 40px -12px rgb(236 72 153 / 0.32);
+  --shadow-gold: 0 4px 18px rgb(236 72 153 / 0.45);
+  --shadow-blush: 0 10px 30px -12px rgb(236 72 153 / 0.45);
+
+  /* Scrolling notice line */
+  --animate-marquee: marquee 34s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Typography scale (Bengali-friendly line heights) */
+  --text-display: 3rem;
+  --text-display--line-height: 1.25;
+  --text-heading: 2rem;
+  --text-heading--line-height: 1.35;
+  --text-subheading: 1.25rem;
+  --text-subheading--line-height: 1.5;
+
+  /* Layout */
+  --container-page: 72rem; /* max content width */
+
+  /* Animations */
+  --animate-fade-up: fade-up 0.8s ease-out both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Scroll-reveal (see components/ui/reveal.tsx). Disabled for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+  .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky navbar. */
+    scroll-padding-top: 6.5rem;
+
+    @media (min-width: 1280px) {
+      scroll-padding-top: 7.5rem;
+    }
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Bengali needs extra line height for matras and conjuncts. */
+  body {
+    line-height: 1.7;
+  }
+
+  /* Latin text inside a Bengali page uses Inter. */
+  :lang(en) {
+    font-family: var(--font-english);
+  }
+
+  ::selection {
+    background: var(--color-primary-500);
+    color: #09090f;
+  }
+
+  :focus,
+  :focus-visible {
+    outline: none;
+  }
+
+  /* Native controls follow the dark theme. */
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  select option {
+    background-color: #17151f;
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2c1b2a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ec4899;
+  }
+}
+
+/* Spacing helpers: consistent page gutters and vertical rhythm */
+@utility section-y {
+  padding-block: 3.5rem;
+  @media (min-width: 768px) {
+    padding-block: 5rem;
+  }
+}
+
+@utility page-gutter {
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Hero + notice ticker always fit in one screen (mobile, tablet and desktop). */
+@utility hero-screen {
+  height: calc(100svh - 48px); /* notice ticker 40px + 8px gap; navbar floats over hero */
+  @media (min-width: 640px) {
+    height: calc(100svh - 54px); /* notice ticker 46px + 8px gap */
+  }
+  @media (min-width: 768px) {
+    height: calc(100svh - 77px); /* notice ticker 49px + 28px breathing room */
+  }
+}
+
+/* Ambient pink glow used behind sections (no grid lines anywhere). */
+@utility glow-pink {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(236 72 153 / 0.28), transparent 70%);
+  filter: blur(40px);
+}
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 6s ease infinite;
+}
+
+/* Rotating border for the premium community action buttons. */
+@keyframes community-border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.community-border-spin {
+  animation: community-border-spin 3s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-border-spin {
+    animation: none;
+  }
+}
+
+/* Rotating pink light ring around the sticky navbar. */
+@property --navbar-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes navbar-border-spin {
+  to {
+    --navbar-angle: 360deg;
+  }
+}
+
+.navbar-glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  padding: 2px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--navbar-angle),
+    transparent 0deg,
+    #f472b6 55deg,
+    #ec4899 115deg,
+    #fbcfe8 150deg,
+    transparent 205deg 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55));
+  animation: navbar-border-spin 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-glow-border::before {
+    animation: none;
+  }
+}
+
