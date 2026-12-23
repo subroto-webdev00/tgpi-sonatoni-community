@@ -21,6 +21,7 @@ export const navItems: NavItem[] = [
 export const homeSectionIds = [
   "home",
   "about",
+  "puja-organizers",
   "committee",
   "saraswati-puja",
   "activities",
