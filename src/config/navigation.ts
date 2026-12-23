@@ -11,8 +11,7 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { id: "home", href: "/", labelKey: "home" },
   { id: "about", href: "/#about", labelKey: "about" },
-  // Committee section is commented out for now.
-  // { id: "committee", href: "/#committee", labelKey: "committee" },
+  { id: "committee", href: "/#committee", labelKey: "committee" },
   { id: "saraswati-puja", href: "/#saraswati-puja", labelKey: "saraswatiPuja" },
   { id: "donation", href: "/#donation", labelKey: "donation" },
   { id: "student-support", href: "/#student-support", labelKey: "studentSupport" },
@@ -22,7 +21,7 @@ export const navItems: NavItem[] = [
 export const homeSectionIds = [
   "home",
   "about",
-  // "committee",
+  "committee",
   "saraswati-puja",
   "activities",
   "donation",

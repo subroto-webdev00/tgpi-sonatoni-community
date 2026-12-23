@@ -81,8 +81,10 @@ function MemberCard({ member }: { member: CommitteeMember }) {
 
 export function CommitteeCards({
   members,
+  hideMembers = false,
 }: {
   members: CommitteeMember[];
+  hideMembers?: boolean;
 }) {
   const { locale } = useLanguage();
   const c = home.committee;
@@ -126,7 +128,7 @@ export function CommitteeCards({
       </header>
 
       {/* Committee cards — same outer width and gap as the cards above */}
-      {members.length > 0 && (
+      {!hideMembers && members.length > 0 && (
         <div className="mx-auto grid w-full max-w-[58rem] grid-cols-1 justify-center gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {members.map((member) => (
             <div key={member.id} className="h-full">
@@ -136,7 +138,7 @@ export function CommitteeCards({
         </div>
       )}
 
-      {members.length === 0 && (
+      {!hideMembers && members.length === 0 && (
         <Reveal className="mx-auto max-w-2xl border border-dashed border-violet-400/40 bg-[#130b22]/70 p-6 text-center">
           <p className="font-semibold text-white">
             {c.namePending[locale]}
