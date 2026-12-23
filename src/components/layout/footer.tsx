@@ -183,6 +183,9 @@ export function Footer() {
               © {siteConfig.copyrightYear} {siteConfig.name[locale]}. {t.footer.rights}
             </p>
             <AdminPanelLink label={t.footer.adminPanel} />
+            <p className="text-white/45">
+              TPI Sonatoni Community · TGPI Sonatoni Community · Thakurgaon Hindu Community · Thakurgaon Polytechnic Hindu Community
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <p>
