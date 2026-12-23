@@ -442,7 +442,7 @@ export const home = {
       group: l("গ্রুপের নাম", "Group name"),
       whatsapp: l("01XXXXXXXXX", "01XXXXXXXXX"),
       email: l("example@gmail.com", "example@gmail.com"),
-      password: l("কমপক্ষে ৬ অক্ষর", "At least 6 characters"),
+      password: l("কমপক্ষে ১২ অক্ষর", "At least 12 characters"),
       select: l("নির্বাচন করুন", "Select"),
     },
     shifts: [
@@ -452,13 +452,13 @@ export const home = {
     formSubmit: l("রেজিস্ট্রেশন করুন", "Register"),
     formSaving: l("সংরক্ষণ হচ্ছে…", "Saving…"),
     formSuccess: l(
-      "রেজিস্ট্রেশন সফল হয়েছে। আপনি এখন টিজিপিআই সনাতনী পরিবারের সদস্য।",
-      "Registration successful. You are now a member of the TGPI Sanatoni family.",
+      "রেজিস্ট্রেশন অনুরোধ জমা হয়েছে। অনুমোদনের পর লগইন করতে পারবেন।",
+      "Your registration request was submitted. You can log in after approval.",
     ),
-    formDashboard: l("আপনার ড্যাশবোর্ডে যান", "Go to your dashboard"),
+    formDashboard: l("অনুমোদনের পর লগইন করুন", "Log in after approval"),
     formError: l(
-      "সব ঘর সঠিকভাবে পূরণ করুন। সঠিক জিমেইল, কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড ও ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর দিন।",
-      "Fill every field. Give a valid Gmail, a password of at least 6 characters and an 11-digit WhatsApp number.",
+      "সব ঘর সঠিকভাবে পূরণ করুন। সঠিক জিমেইল, কমপক্ষে ১২ অক্ষরের পাসওয়ার্ড ও ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর দিন।",
+      "Fill every field. Give a valid Gmail, a password of at least 12 characters and an 11-digit WhatsApp number.",
     ),
     formDuplicate: l(
       "এই রোল, জিমেইল বা হোয়াটসঅ্যাপ নম্বর দিয়ে আগে থেকেই রেজিস্ট্রেশন আছে।",

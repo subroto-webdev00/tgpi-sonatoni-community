@@ -66,7 +66,7 @@ export default function SaraswatiPujaPage() {
             <VolunteerCta />
             <a
               href="#activities"
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-control border border-white/30 bg-white/5 px-7 text-lg font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-control border border-white/30 bg-white/5 px-4 py-2.5 text-center text-sm font-semibold leading-tight whitespace-normal text-white transition-colors hover:bg-white/10 sm:h-13 sm:min-h-13 sm:px-7 sm:text-lg"
             >
               পূজার আয়োজন দেখুন
             </a>

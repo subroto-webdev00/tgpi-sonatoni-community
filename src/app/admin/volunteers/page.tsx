@@ -259,7 +259,7 @@ export default function VolunteersPage() {
                             onClick={() => void act(row, "approve")}
                             disabled={busyId === row.id}
                             aria-label="অনুমোদন"
-                            className="rounded-control p-1.5 text-emerald-300 hover:bg-emerald-500/10"
+                            className="grid size-10 shrink-0 place-items-center rounded-control text-emerald-300 hover:bg-emerald-500/10"
                           >
                             <Check className="size-4" />
                           </button>
@@ -268,7 +268,7 @@ export default function VolunteersPage() {
                             onClick={() => void act(row, "reject")}
                             disabled={busyId === row.id}
                             aria-label="বাতিল"
-                            className="rounded-control p-1.5 text-amber-300 hover:bg-amber-500/10"
+                            className="grid size-10 shrink-0 place-items-center rounded-control text-amber-300 hover:bg-amber-500/10"
                           >
                             <X className="size-4" />
                           </button>
@@ -277,7 +277,7 @@ export default function VolunteersPage() {
                             onClick={() => void act(row, "delete")}
                             disabled={busyId === row.id}
                             aria-label="মুছুন"
-                            className="rounded-control p-1.5 text-red-300 hover:bg-red-500/10"
+                            className="grid size-10 shrink-0 place-items-center rounded-control text-red-300 hover:bg-red-500/10"
                           >
                             {busyId === row.id ? (
                               <Loader2 className="size-4 animate-spin" />

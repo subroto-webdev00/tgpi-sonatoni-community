@@ -40,7 +40,7 @@ export function VolunteerCta({
         onClick={() => setOpen(true)}
         className={
           className ??
-          "inline-flex h-13 items-center justify-center gap-2 rounded-control bg-primary-700 px-7 text-lg font-semibold text-white shadow-card transition-colors hover:bg-primary-800"
+          "inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-control bg-primary-700 px-4 py-2.5 text-center text-sm font-semibold leading-tight whitespace-normal text-white shadow-card transition-colors hover:bg-primary-800 sm:h-13 sm:min-h-13 sm:px-7 sm:text-lg"
         }
       >
         {icon ? <HeartIcon className="size-5" /> : null}
@@ -71,7 +71,7 @@ export function VolunteerCta({
             type="button"
             onClick={() => setOpen(false)}
             aria-label="বন্ধ করুন"
-            className="-mr-1.5 grid size-9 shrink-0 place-items-center rounded-control text-muted transition-colors hover:bg-primary-50 hover:text-primary-800"
+            className="-mr-1.5 grid size-10 shrink-0 place-items-center rounded-control text-muted transition-colors hover:bg-primary-50 hover:text-primary-800"
           >
             <span aria-hidden="true" className="text-xl leading-none">
               ×

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readAdminJson } from "@/lib/auth/admin-body";
 import { revalidatePath } from "next/cache";
 import {
   badRequest,
@@ -10,8 +11,8 @@ import {
 import { readMediaKind } from "@/lib/admin-validation";
 import { createGalleryMedia, listAllGalleryMedia } from "@/lib/db/gallery";
 
-export async function GET() {
-  const denied = await requireAdmin();
+export async function GET(request: Request) {
+  const denied = await requireAdmin(request, ["super_admin", "moderator", "editor"] as const);
   if (denied) return denied;
   try {
     return NextResponse.json({ ok: true, rows: await listAllGalleryMedia() });
@@ -21,12 +22,12 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const denied = await requireAdmin();
+  const denied = await requireAdmin(request, ["super_admin", "moderator", "editor"] as const);
   if (denied) return denied;
 
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = await readAdminJson(request);
   } catch {
     return badRequest("invalid_json");
   }

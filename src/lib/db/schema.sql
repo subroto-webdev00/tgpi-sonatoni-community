@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS admins (
   password_hash TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE UNIQUE INDEX IF NOT EXISTS admins_email_lower_unique_idx ON admins (lower(email));
 
 -- Comments that registered members write about the website.
 CREATE TABLE IF NOT EXISTS member_comments (
@@ -129,3 +130,28 @@ CREATE TABLE IF NOT EXISTS puja_organizers (
 
 CREATE INDEX IF NOT EXISTS puja_organizers_year_order_idx
   ON puja_organizers (year ASC, display_order ASC, id ASC);
+-- Database-backed role checks and shared auth rate limits. Existing admins default to
+-- super_admin to preserve their current access until an owner assigns narrower roles.
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'super_admin';
+DO $$ BEGIN
+  ALTER TABLE admins ADD CONSTRAINT admins_role_check CHECK (role IN ('super_admin', 'moderator', 'editor', 'accountant'));
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE TABLE IF NOT EXISTS auth_rate_limits (
+  key_hash TEXT PRIMARY KEY,
+  hits INTEGER NOT NULL CHECK (hits > 0),
+  window_started_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auth_rate_limits_window_idx ON auth_rate_limits (window_started_at);
+
+-- These indexes close concurrent duplicate-registration races. Check existing
+-- data for duplicates first; this migration intentionally never deletes rows.
+CREATE UNIQUE INDEX IF NOT EXISTS registrations_roll_unique_idx
+  ON registrations (lower(roll)) WHERE btrim(roll) <> '';
+CREATE UNIQUE INDEX IF NOT EXISTS registrations_email_unique_idx
+  ON registrations (lower(email)) WHERE btrim(email) <> '';
+CREATE UNIQUE INDEX IF NOT EXISTS registrations_whatsapp_unique_idx
+  ON registrations ((CASE WHEN regexp_replace(whatsapp, '\D', '', 'g') LIKE '8801%' THEN '0' || substr(regexp_replace(whatsapp, '\D', '', 'g'), 4) ELSE regexp_replace(whatsapp, '\D', '', 'g') END)) WHERE regexp_replace(whatsapp, '\D', '', 'g') <> '';
+ALTER TABLE admins ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;

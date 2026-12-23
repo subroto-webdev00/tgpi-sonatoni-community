@@ -51,7 +51,7 @@ export default function Modal({
           type="button"
           onClick={onClose}
           aria-label="বন্ধ করুন"
-          className="-mr-1.5 grid size-9 shrink-0 place-items-center rounded-control text-muted transition-colors hover:bg-primary-50 hover:text-primary-800"
+          className="-mr-1.5 grid size-10 shrink-0 place-items-center rounded-control text-muted transition-colors hover:bg-primary-50 hover:text-primary-800"
         >
           <X className="size-5" />
         </button>

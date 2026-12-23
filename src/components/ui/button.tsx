@@ -32,7 +32,7 @@ type ButtonAsLink = BaseProps &
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex min-w-0 max-w-full items-center justify-center gap-2 rounded-control text-center leading-snug font-semibold whitespace-normal break-words transition-all duration-200 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
@@ -49,9 +49,9 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-sm",
-  md: "h-11 px-5 text-base",
-  lg: "h-13 px-7 text-lg",
+  sm: "min-h-10 px-3 py-1.5 text-sm sm:h-9 sm:min-h-9 sm:px-3.5",
+  md: "min-h-11 px-4 py-2 text-sm sm:h-11 sm:px-5 sm:text-base",
+  lg: "min-h-11 px-4 py-2.5 text-sm sm:h-13 sm:px-7 sm:text-lg",
 };
 
 export function Button(props: ButtonProps) {

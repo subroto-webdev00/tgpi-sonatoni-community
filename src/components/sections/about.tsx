@@ -69,7 +69,7 @@ function CardAction({
             href="/#join"
             variant="primary"
             size="sm"
-            className="relative z-10 min-h-12 w-full rounded-none border-0 bg-pink-600 px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
+            className="relative z-10 min-h-12 w-full rounded-none border-0 bg-pink-600 px-4 sm:px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
           >
             কমিউনিটিতে যোগ দিন
           </Button>
@@ -81,7 +81,7 @@ function CardAction({
         <div className="group relative block w-full overflow-hidden p-[2px] sm:inline-block sm:w-auto">
           <div className="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#ec4899_0deg_60deg,transparent_60deg_360deg)]" />
           <VolunteerCta
-            className="relative z-10 inline-flex min-h-12 items-center justify-center gap-2 w-full rounded-none border-0 bg-pink-600 px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
+            className="relative z-10 inline-flex min-h-12 items-center justify-center gap-2 w-full rounded-none border-0 bg-pink-600 px-4 sm:px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
             label="স্বেচ্ছাসেবক হিসেবে যুক্ত হোন"
             icon={false}
           />
@@ -96,7 +96,7 @@ function CardAction({
             href="/#contact"
             variant="primary"
             size="sm"
-            className="relative z-10 min-h-12 w-full rounded-none border-0 bg-pink-600 px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
+            className="relative z-10 min-h-12 w-full rounded-none border-0 bg-pink-600 px-4 sm:px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
           >
             যোগাযোগ করুন
           </Button>

@@ -158,13 +158,13 @@ export default function ModuleForm({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-4">
+      <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
         {onCancel && (
-          <Button variant="ghost" onClick={onCancel} disabled={saving}>
+          <Button variant="ghost" className="w-full sm:w-auto" onClick={onCancel} disabled={saving}>
             বাতিল
           </Button>
         )}
-        <Button type="submit" disabled={saving}>
+        <Button type="submit" className="w-full sm:w-auto" disabled={saving}>
           {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
           {saving ? "সংরক্ষণ হচ্ছে…" : submitLabel}
         </Button>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readAdminJson } from "@/lib/auth/admin-body";
 import { revalidatePath } from "next/cache";
 import {
   amount,
@@ -10,8 +11,8 @@ import {
 } from "@/lib/auth/require-admin";
 import { createDonation, listDonations } from "@/lib/db/finance";
 
-export async function GET() {
-  const denied = await requireAdmin();
+export async function GET(request: Request) {
+  const denied = await requireAdmin(request, ["super_admin", "accountant"] as const);
   if (denied) return denied;
   try {
     const rows = await listDonations(200);
@@ -22,12 +23,12 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const denied = await requireAdmin();
+  const denied = await requireAdmin(request, ["super_admin", "accountant"] as const);
   if (denied) return denied;
 
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = await readAdminJson(request);
   } catch {
     return badRequest("invalid_json");
   }

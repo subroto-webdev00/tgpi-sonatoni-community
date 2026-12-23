@@ -1,45 +1,18 @@
-import { scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
 import { getSql } from "@/lib/db";
-
-/**
- * Admin accounts live in the `admins` table.
- * A password is stored as `scrypt$<saltHex>$<hashHex>`.
- */
-
-const scrypt = promisify(scryptCallback);
-const KEY_LENGTH = 64;
-
-export async function hashPassword(password: string): Promise<string> {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const derived = (await scrypt(password, salt, KEY_LENGTH)) as Buffer;
-  return `scrypt$${Buffer.from(salt).toString("hex")}$${derived.toString("hex")}`;
-}
-
-export async function verifyPassword(
-  password: string,
-  stored: string,
-): Promise<boolean> {
-  const [scheme, saltHex, hashHex] = stored.split("$");
-  if (scheme !== "scrypt" || !saltHex || !hashHex) return false;
-  const expected = Buffer.from(hashHex, "hex");
-  const derived = (await scrypt(
-    password,
-    Buffer.from(saltHex, "hex"),
-    expected.length,
-  )) as Buffer;
-  return derived.length === expected.length && timingSafeEqual(derived, expected);
-}
-
-export async function verifyAdminLogin(
-  email: string,
-  password: string,
-): Promise<boolean> {
+import { verifyPassword } from "@/lib/auth/password";
+export { hashPassword, verifyPassword } from "@/lib/auth/password";
+export type AdminRole = "super_admin" | "moderator" | "editor" | "accountant";
+export const isAdminRole = (value: unknown): value is AdminRole => value === "super_admin" || value === "moderator" || value === "editor" || value === "accountant";
+export async function verifyAdminLogin(email: string, password: string): Promise<boolean> {
   const sql = getSql();
-  const rows = await sql`
-    SELECT password_hash FROM admins WHERE lower(email) = ${email.toLowerCase()}
-  `;
-  const stored = rows[0]?.password_hash;
-  if (typeof stored !== "string") return false;
+  const rows = await sql`SELECT password_hash FROM admins WHERE lower(email) = ${email.toLowerCase()} LIMIT 1`;
+  const stored = typeof rows[0]?.password_hash === "string" ? String(rows[0].password_hash) : null;
   return verifyPassword(password, stored);
+}
+export async function getAdminAuthorization(email: string): Promise<{ role: AdminRole; sessionVersion: number } | null> {
+  const sql = getSql();
+  const rows = await sql`SELECT role, session_version FROM admins WHERE lower(email) = ${email.toLowerCase()} LIMIT 1`;
+  const row = rows[0];
+  if (!isAdminRole(row?.role)) return null;
+  return { role: row.role, sessionVersion: Number(row.session_version ?? 0) };
 }

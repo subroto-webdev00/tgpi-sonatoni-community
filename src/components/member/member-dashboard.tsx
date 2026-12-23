@@ -60,6 +60,21 @@ export function MemberDashboard({
   const [message, setMessage] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [notice, setNotice] = useState("");
+  const [logoutBusy, setLogoutBusy] = useState(false);
+
+  async function logout() {
+    setLogoutBusy(true);
+    try {
+      const response = await fetch("/api/member/logout", { method: "POST", credentials: "same-origin" });
+      if (!response.ok) throw new Error("logout failed");
+      router.replace("/");
+      router.refresh();
+    } catch {
+      setLogoutBusy(false);
+      setState("error");
+      setNotice(bn ? "লগআউট করা যায়নি। আবার চেষ্টা করুন।" : "Could not log out. Try again.");
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -127,6 +142,9 @@ export function MemberDashboard({
             <Button href="/#comments" variant="light" size="md">
               {bn ? "সদস্যদের মন্তব্য দেখুন" : "See member comments"}
             </Button>
+            <button type="button" onClick={logout} disabled={logoutBusy} className="inline-flex h-11 items-center rounded-control border border-white/30 px-4 font-semibold text-white transition hover:bg-white/10 disabled:opacity-60">
+              {logoutBusy ? (bn ? "লগআউট হচ্ছে…" : "Logging out…") : (bn ? "লগআউট" : "Log out")}
+            </button>
           </div>
         </div>
 

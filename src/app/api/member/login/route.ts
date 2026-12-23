@@ -2,63 +2,31 @@ import { NextResponse } from "next/server";
 import { isDbConfigured } from "@/lib/db";
 import { findMemberForLogin } from "@/lib/db/registrations";
 import { verifyPassword } from "@/lib/auth/admin-users";
-import {
-  MEMBER_COOKIE,
-  createMemberToken,
-  memberCookieOptions,
-} from "@/lib/auth/session";
-
-/** Logs a registered member in with Gmail and password. */
+import { hasSameOrigin, normalizeEmail, readJsonBody, validLoginPassword } from "@/lib/auth/input-validation";
+import { enforceRateLimit } from "@/lib/auth/rate-limit";
+import { MEMBER_COOKIE, createMemberToken, memberCookieOptions } from "@/lib/auth/session";
 export async function POST(request: Request) {
-  if (!isDbConfigured()) {
-    return NextResponse.json(
-      { ok: false, error: "db_not_configured" },
-      { status: 503 },
-    );
-  }
-
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
-  }
-
-  const source = (body ?? {}) as Record<string, unknown>;
-  const email = typeof source.email === "string" ? source.email.trim() : "";
-  const password = typeof source.password === "string" ? source.password : "";
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 6) {
-    return NextResponse.json({ ok: false, error: "invalid_fields" }, { status: 400 });
-  }
-
+  if (!hasSameOrigin(request)) return NextResponse.json({ ok: false, error: "forbidden_origin" }, { status: 403 });
+  if (!isDbConfigured()) return NextResponse.json({ ok: false, error: "temporarily_unavailable" }, { status: 503 });
+  const limited = await enforceRateLimit(request, "member-login", { ipLimit: 20, identityLimit: 8, windowSeconds: 900 });
+  if (limited) return limited;
+  const body = await readJsonBody(request, 4096);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ ok: false, error: "invalid_fields" }, { status: 400 });
+  const source = body as Record<string, unknown>;
+  const email = normalizeEmail(source.email);
+  const password = source.password;
+  if (!email || !validLoginPassword(password)) return NextResponse.json({ ok: false, error: "invalid_credentials" }, { status: 401, headers: { "Cache-Control": "no-store" } });
+  const identityLimit = await enforceRateLimit(request, "member-login-account", { ipLimit: 20, identity: email, identityLimit: 8, windowSeconds: 900 });
+  if (identityLimit) return identityLimit;
   try {
     const member = await findMemberForLogin(email);
-    if (!member || !member.passwordHash) {
-      return NextResponse.json(
-        { ok: false, error: "invalid_credentials" },
-        { status: 401 },
-      );
-    }
-
-    const valid = await verifyPassword(password, member.passwordHash);
-    if (!valid) {
-      return NextResponse.json(
-        { ok: false, error: "invalid_credentials" },
-        { status: 401 },
-      );
-    }
-
-    const response = NextResponse.json({ ok: true });
-    const token = await createMemberToken({
-      id: member.id,
-      name: member.name,
-      roll: member.roll,
-    });
-    response.cookies.set(MEMBER_COOKIE, token, memberCookieOptions);
+    const valid = await verifyPassword(password, member?.passwordHash ?? null);
+    if (!member || !valid) return NextResponse.json({ ok: false, error: "invalid_credentials" }, { status: 401, headers: { "Cache-Control": "no-store" } });
+    const response = NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+    response.cookies.set(MEMBER_COOKIE, await createMemberToken({ id: member.id, version: member.sessionVersion }), memberCookieOptions);
     return response;
   } catch (error) {
     console.error("POST /api/member/login failed", error);
-    return NextResponse.json({ ok: false, error: "db_error" }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "temporarily_unavailable" }, { status: 503 });
   }
 }

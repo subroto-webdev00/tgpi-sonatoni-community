@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readAdminJson } from "@/lib/auth/admin-body";
 import { revalidatePath } from "next/cache";
 import {
   badRequest,
@@ -14,14 +15,14 @@ import { deleteGalleryMedia, updateGalleryMedia } from "@/lib/db/gallery";
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function PATCH(request: Request, { params }: Ctx) {
-  const denied = await requireAdmin();
+  const denied = await requireAdmin(request, ["super_admin", "moderator", "editor"] as const);
   if (denied) return denied;
   const id = toId((await params).id);
   if (!id) return badRequest("invalid_id");
 
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = await readAdminJson(request);
   } catch {
     return badRequest("invalid_json");
   }
@@ -52,8 +53,8 @@ export async function PATCH(request: Request, { params }: Ctx) {
   }
 }
 
-export async function DELETE(_request: Request, { params }: Ctx) {
-  const denied = await requireAdmin();
+export async function DELETE(request: Request, { params }: Ctx) {
+  const denied = await requireAdmin(request, ["super_admin", "moderator", "editor"] as const);
   if (denied) return denied;
   const id = toId((await params).id);
   if (!id) return badRequest("invalid_id");

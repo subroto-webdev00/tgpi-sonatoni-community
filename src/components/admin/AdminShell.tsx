@@ -60,7 +60,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           </Link>
           <button
             type="button"
-            className="grid size-9 place-items-center rounded-control text-primary-200 transition-colors hover:bg-surface/10 lg:hidden"
+            className="grid size-10 place-items-center rounded-control text-primary-200 transition-colors hover:bg-surface/10 lg:hidden"
             onClick={() => setOpen(false)}
             aria-label="মেনু বন্ধ করুন"
           >

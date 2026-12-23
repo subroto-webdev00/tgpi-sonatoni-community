@@ -266,7 +266,7 @@ export function Hero() {
               href={joinHref}
               size="lg"
               variant="primary"
-              className="relative z-10 min-h-12 w-full rounded-none border-0 bg-pink-600 px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
+              className="relative z-10 min-h-12 w-full rounded-none border-0 bg-pink-600 px-4 sm:px-7 text-sm font-normal text-white shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-transform duration-300 hover:scale-105 hover:bg-[#000000]! sm:w-auto sm:text-base"
             >
               {t.nav.joinCommunity}
             </Button>
@@ -277,7 +277,7 @@ export function Hero() {
               href="#about"
               size="lg"
               variant="primary"
-              className="min-h-12 w-full rounded-none border border-white/70 bg-transparent! px-7 text-sm font-bold text-white shadow-none transition-all duration-300 hover:border-pink-300 hover:bg-[#000000]! hover:text-white sm:w-auto sm:text-base"
+              className="min-h-12 w-full rounded-none border border-white/70 bg-transparent! px-4 sm:px-7 text-sm font-bold text-white shadow-none transition-all duration-300 hover:border-pink-300 hover:bg-[#000000]! hover:text-white sm:w-auto sm:text-base"
             >
               {c.explore[locale]}
               <ArrowRightIcon className="size-5" />
@@ -293,13 +293,18 @@ export function Hero() {
                 onClick={() => setIndex(i)}
                 aria-label={`স্লাইড ${i + 1}`}
                 aria-current={i === index ? "true" : undefined}
-                className={cn(
-                  "h-2 transition-all duration-300",
-                  i === index
-                    ? "w-10 bg-pink-400 shadow-[0_0_12px_rgba(244,114,182,0.6)]"
-                    : "w-3 bg-white/40 hover:bg-pink-300",
-                )}
-              />
+                className="grid size-10 shrink-0 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-pink-300"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-2 transition-all duration-300",
+                    i === index
+                      ? "w-10 bg-pink-400 shadow-[0_0_12px_rgba(244,114,182,0.6)]"
+                      : "w-3 bg-white/40 hover:bg-pink-300",
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>

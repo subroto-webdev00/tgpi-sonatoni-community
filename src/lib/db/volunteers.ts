@@ -69,7 +69,7 @@ export async function updateVolunteerStatus(
   status: "pending" | "approved" | "rejected",
 ): Promise<void> {
   const sql = getSql();
-  await sql`UPDATE registrations SET status = ${status} WHERE id = ${id}`;
+  await sql`UPDATE registrations SET status = ${status}, session_version = session_version + 1 WHERE id = ${id}`;
 }
 
 export async function deleteVolunteer(id: number): Promise<void> {

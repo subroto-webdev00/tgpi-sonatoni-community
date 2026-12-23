@@ -28,7 +28,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             aria-pressed={active}
             onClick={() => setLocale(code)}
             className={cn(
-              "whitespace-nowrap rounded-pill px-3 py-1 font-semibold transition-colors",
+              "min-h-10 min-w-10 whitespace-nowrap rounded-pill px-3 py-2 font-semibold transition-colors",
               code === "bn" && "text-base",
               active
                 ? "bg-primary-700 text-white"

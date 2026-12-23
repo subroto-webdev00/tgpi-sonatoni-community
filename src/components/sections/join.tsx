@@ -8,7 +8,7 @@ import {
 
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { saveRegistration, saveRegistrationRemote } from "@/lib/registration";
+import { saveRegistrationRemote } from "@/lib/registration";
 import { siteConfig } from "@/config/site";
 import { home } from "@/content/home";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -69,7 +69,7 @@ export function Join() {
     const filled = Object.values(values).every((value) => value.trim().length > 0);
     const digits = values.whatsapp.replace(/\D/g, "");
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim());
-    if (!filled || digits.length !== 11 || !emailOk || values.password.length < 6) {
+    if (!filled || digits.length !== 11 || !emailOk || values.password.length < 12) {
       setStatus("error");
       return;
     }
@@ -98,7 +98,7 @@ export function Join() {
       return;
     }
 
-    saveRegistration(record); // keeps the member details in this browser
+    // Session cookie is the only member credential; localStorage keeps no PII.
     setStatus("ok");
   }
 
@@ -158,7 +158,7 @@ export function Join() {
             <h3 className="text-subheading font-bold text-white">
               {c.formSuccess[locale]}
             </h3>
-            <CommunityActionFrame><Button href="/member" variant="secondary" size="lg" className={communityActionClass}>
+            <CommunityActionFrame><Button href="/login" variant="secondary" size="lg" className={communityActionClass}>
               {c.formDashboard[locale]}
             </Button></CommunityActionFrame>
           </div>
@@ -328,7 +328,7 @@ export function Join() {
               name="password"
               type="password"
               required
-              minLength={6}
+              minLength={12}
               autoComplete="new-password"
               value={values.password}
               onChange={handleChange("password")}

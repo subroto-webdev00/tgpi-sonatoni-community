@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { Loader2, Send } from "lucide-react";
-import { saveRegistration } from "@/lib/registration";
 import { Button } from "@/components/ui/button";
 import {
   CommunityActionFrame,
@@ -84,16 +83,7 @@ export function VolunteerForm() {
       }
       if (!response.ok) throw new Error("failed");
 
-      saveRegistration({
-        name: values.name.trim(),
-        roll: "",
-        department: values.department.trim(),
-        semester: values.semester,
-        shift: values.shift,
-        group: values.group.trim(),
-        whatsapp: values.whatsapp.trim(),
-        email: "",
-      });
+
       setStatus("ok");
       setMessage("ধন্যবাদ! আপনার স্বেচ্ছাসেবক আবেদন সংরক্ষণ হয়েছে। কমিটি যোগাযোগ করবে।");
       setValues(EMPTY);

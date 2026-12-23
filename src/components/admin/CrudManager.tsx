@@ -220,9 +220,9 @@ export default function CrudManager({
         title={title}
         description={description}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             {headerExtra}
-            <Button onClick={startCreate}>
+            <Button onClick={startCreate} className="w-full sm:w-auto">
               <Plus className="size-4" /> {addLabel}
             </Button>
           </div>
@@ -246,7 +246,7 @@ export default function CrudManager({
           <div className="flex flex-col items-center px-6 py-12 text-center">
             <h3 className="text-base font-bold text-primary-900">{emptyTitle}</h3>
             {emptyDescription && <p className="mt-1 max-w-md text-sm text-muted">{emptyDescription}</p>}
-            <Button className="mt-5" onClick={startCreate}>
+            <Button className="mt-5 w-full sm:w-auto" onClick={startCreate}>
               <Plus className="size-4" /> {addLabel}
             </Button>
           </div>
@@ -291,7 +291,7 @@ export default function CrudManager({
                           <button
                             type="button"
                             onClick={() => startEdit(row)}
-                            className="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-semibold text-primary-500 transition-colors hover:bg-primary-500/10"
+                            className="inline-flex min-h-10 items-center justify-center gap-1 rounded-control px-2.5 py-2 text-xs font-semibold text-primary-500 transition-colors hover:bg-primary-500/10"
                           >
                             <Pencil className="size-3.5" /> সম্পাদনা
                           </button>
@@ -299,7 +299,7 @@ export default function CrudManager({
                             type="button"
                             onClick={() => void onDelete(row)}
                             disabled={deletingId === Number(row.id)}
-                            className="inline-flex items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-semibold text-red-300 transition-colors hover:bg-red-500/10 disabled:opacity-50"
+                            className="inline-flex min-h-10 items-center justify-center gap-1 rounded-control px-2.5 py-2 text-xs font-semibold text-red-300 transition-colors hover:bg-red-500/10 disabled:opacity-50"
                           >
                             {deletingId === Number(row.id) ? (
                               <Loader2 className="size-3.5 animate-spin" />
@@ -398,11 +398,11 @@ export default function CrudManager({
               );
             })}
           </div>
-          <div className="flex justify-end gap-2 border-t border-border pt-4">
-            <Button variant="ghost" onClick={() => setOpen(false)} disabled={saving}>
+          <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
+            <Button variant="ghost" className="w-full sm:w-auto" onClick={() => setOpen(false)} disabled={saving}>
               বাতিল
             </Button>
-            <Button type="submit" disabled={saving}>
+            <Button type="submit" className="w-full sm:w-auto" disabled={saving}>
               {saving ? <Loader2 className="size-4 animate-spin" /> : null}
               {saving ? "সংরক্ষণ হচ্ছে…" : "সংরক্ষণ করুন"}
             </Button>
