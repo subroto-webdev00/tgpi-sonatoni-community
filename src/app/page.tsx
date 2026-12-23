@@ -17,13 +17,13 @@ export default function Home() {
       <Hero />
       <NoticeTicker />
       <About />
-      {/* Puja organizers by year, read from the database */}
-      <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
-        <PujaOrganizersSection />
-      </Suspense>
       {/* Committee heading is shown; member cards are hidden for now */}
       <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
         <CommitteeSection />
+      </Suspense>
+      {/* Puja organizers by year, read from the database */}
+      <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
+        <PujaOrganizersSection />
       </Suspense>
       <SaraswatiPuja />
       <Suspense fallback={<div className="h-64" aria-hidden="true" />}>

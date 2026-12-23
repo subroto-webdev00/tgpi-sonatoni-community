@@ -93,7 +93,7 @@ export function CommitteeCards({
     <Section
       id="committee"
       tone="soft"
-      className="relative isolate overflow-hidden"
+      className="relative isolate overflow-hidden [padding-bottom:1.25rem] md:[padding-bottom:1.5rem]"
     >
       {/* Background */}
       <div
@@ -102,7 +102,7 @@ export function CommitteeCards({
       />
 
       {/* Main Heading */}
-      <header className="mx-auto mb-7 max-w-3xl text-center md:mb-9">
+      <header className={hideMembers ? "mx-auto max-w-3xl text-center" : "mx-auto mb-7 max-w-3xl text-center md:mb-9"}>
         <div className="mb-3 flex items-center justify-center gap-4">
           <span className="h-px w-10 bg-pink-400/70" />
 

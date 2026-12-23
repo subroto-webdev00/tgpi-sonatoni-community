@@ -98,7 +98,7 @@ export function PujaOrganizersCards({
     <Section
       id="puja-organizers"
       tone="soft"
-      className="relative isolate overflow-hidden"
+      className="relative isolate overflow-hidden [padding-top:1.5rem] md:[padding-top:2rem]"
     >
       {/* Dark purple background */}
       <div
