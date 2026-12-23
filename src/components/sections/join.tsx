@@ -13,7 +13,8 @@ import { siteConfig } from "@/config/site";
 import { home } from "@/content/home";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Button } from "@/components/ui/button";
-import { FacebookIcon, MessengerIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { EyeIcon, FacebookIcon, MessengerIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { EyeOffIcon } from "@/components/admin/auth-icons";
 import { LogoMark } from "@/components/ui/logo";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
@@ -50,6 +51,7 @@ export function Join() {
   const { locale } = useLanguage();
   const c = home.join;
   const [values, setValues] = useState<Fields>(EMPTY);
+  const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState<
     "idle" | "saving" | "ok" | "error" | "duplicate" | "save_error"
   >("idle");
@@ -323,18 +325,33 @@ export function Join() {
             <label className={labelClass} htmlFor="join-password">
               {c.formLabels.password[locale]} <span className="text-gold-300">*</span>
             </label>
-            <input
-              id="join-password"
-              name="password"
-              type="password"
-              required
-              minLength={12}
-              autoComplete="new-password"
-              value={values.password}
-              onChange={handleChange("password")}
-              placeholder={c.formPlaceholders.password[locale]}
-              className={inputClass}
-            />
+            <div className="relative">
+              <input
+                id="join-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                required
+                minLength={12}
+                autoComplete="new-password"
+                value={values.password}
+                onChange={handleChange("password")}
+                placeholder={c.formPlaceholders.password[locale]}
+                className={`${inputClass} pr-11`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={
+                  showPassword
+                    ? locale === "bn" ? "পাসওয়ার্ড লুকান" : "Hide password"
+                    : locale === "bn" ? "পাসওয়ার্ড দেখুন" : "Show password"
+                }
+                aria-pressed={showPassword}
+                className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-control text-white/70 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/60"
+              >
+                {showPassword ? <EyeOffIcon className="size-5" /> : <EyeIcon className="size-5" />}
+              </button>
+            </div>
           </div>
 
           <div className="flex items-end">
