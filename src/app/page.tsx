@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { About } from "@/components/sections/about";
-import { CommitteeSection } from "@/components/sections/committee-section";
+// Committee section is commented out for now so it is not shown on the site.
+// import { CommitteeSection } from "@/components/sections/committee-section";
 import { DonationSection } from "@/components/sections/donation-section";
 import { Hero } from "@/components/sections/hero";
 import { Join } from "@/components/sections/join";
@@ -17,10 +18,11 @@ export default function Home() {
       <Hero />
       <NoticeTicker />
       <About />
-      {/* Committee members come straight after About, read from the database */}
+      {/* Committee members section is commented out for now.
       <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
         <CommitteeSection />
       </Suspense>
+      */}
       {/* Puja organizers by year, read from the database */}
       <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
         <PujaOrganizersSection />
