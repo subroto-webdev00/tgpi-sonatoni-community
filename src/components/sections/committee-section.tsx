@@ -1,9 +1,8 @@
-import { listCommitteeMembers } from "@/lib/db/committee";
+// Committee members are hidden for now; only the section heading is shown.
+// To show them again, import listCommitteeMembers, fetch them here and
+// remove the `hideMembers` prop below.
 import { CommitteeCards } from "./committee-cards";
 
-/** Reads committee members from the database. Put it inside <Suspense>. */
-export async function CommitteeSection() {
-  const members = await listCommitteeMembers();
-  // Member cards are hidden for now; only the section heading is shown.
-  return <CommitteeCards members={members} hideMembers />;
+export function CommitteeSection() {
+  return <CommitteeCards members={[]} hideMembers />;
 }
