@@ -138,13 +138,13 @@ export function Join() {
           </Button></CommunityActionFrame>
           <CommunityActionFrame>
             <Button
-              href={siteConfig.links.whatsappJoin}
+              href={siteConfig.links.whatsappGroup}
               variant="primary"
               size="lg"
               className={communityActionClass}
             >
               <WhatsAppIcon className="size-5" />
-              {c.whatsapp[locale]}: {c.whatsappNumber[locale]}
+              {c.whatsappGroup[locale]}
             </Button>
           </CommunityActionFrame>
         </div>

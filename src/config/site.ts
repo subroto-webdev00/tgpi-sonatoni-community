@@ -34,6 +34,7 @@ export const siteConfig = {
     facebookGroup: "https://www.facebook.com/groups/1177658088347727/",
     messengerGroup: "https://m.me/j/AbYXsGUH0rj2bbiS/",
     whatsappJoin: "https://wa.me/8801762411698",
+    whatsappGroup: "https://chat.whatsapp.com/I3ADVGnhqNY3PthvtD4j0v?s=cl&p=a&iam=2",
     volunteerMessengerGroup: "https://m.me/j/AbY08RYwqUJjNml9/",
   },
 
@@ -41,7 +42,7 @@ export const siteConfig = {
   socials: [
     { key: "facebook", label: "Facebook", href: "https://www.facebook.com/groups/1177658088347727/" },
     { key: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
-    { key: "whatsapp", label: "WhatsApp", href: "https://wa.me/8801902205965" },
+    { key: "whatsapp", label: "WhatsApp", href: "https://chat.whatsapp.com/I3ADVGnhqNY3PthvtD4j0v?s=cl&p=a&iam=2" },
   ],
 
   // TODO: replace with the real developer name and link.

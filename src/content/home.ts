@@ -417,6 +417,7 @@ export const home = {
     facebook: l("ফেসবুক গ্রুপ", "Facebook Group"),
     messenger: l("মেসেঞ্জার গ্রুপ", "Messenger Group"),
     whatsapp: l("হোয়াটসঅ্যাপ", "WhatsApp"),
+    whatsappGroup: l("হোয়াটসঅ্যাপ গ্রুপ", "WhatsApp Group"),
     whatsappNumber: l("০১৭৬২৪১১৬৯৮", "01762411698"),
 
     formTitle: l("যোগদানের আবেদন", "Join Request"),
