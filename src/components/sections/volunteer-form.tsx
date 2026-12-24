@@ -175,7 +175,7 @@ export function VolunteerForm() {
           className={control}
         >
           <option value="">বেছে নিন</option>
-          {["A", "B"].map((group) => (
+          {["A", "B", "A+B"].map((group) => (
             <option key={group} value={group}>
               {group}
             </option>

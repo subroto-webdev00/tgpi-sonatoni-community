@@ -248,7 +248,7 @@ export function Join() {
               <option value="" className="bg-[#17151F] text-white">
                 {c.formPlaceholders.select[locale]}
               </option>
-              {["A", "B"].map((group) => (
+              {["A", "B", "A+B"].map((group) => (
                 <option key={group} value={group} className="bg-[#17151F] text-white">
                   {group}
                 </option>
