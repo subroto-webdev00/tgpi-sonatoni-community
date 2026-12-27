@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   if (denied) return denied;
   try {
     const rows = await listExpenses(200);
-    return NextResponse.json({ ok: true, rows });
+    return NextResponse.json({ ok: true, rows }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return serverError("GET /api/admin/expenses", error);
   }

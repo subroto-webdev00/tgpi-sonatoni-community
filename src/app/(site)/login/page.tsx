@@ -7,6 +7,8 @@ import {
 
 
 import { useState, type FormEvent } from "react";
+import { EyeIcon } from "@/components/ui/icons";
+import { EyeOffIcon } from "@/components/admin/auth-icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -17,6 +19,7 @@ export default function LoginPage() {
   const bn = locale === "bn";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -24,12 +27,12 @@ export default function LoginPage() {
     event.preventDefault();
     if (state === "sending") return;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-    if (!emailOk || password.length < 6) {
+    if (!emailOk || password.length < 8) {
       setState("error");
       setError(
         bn
-          ? "সঠিক জিমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।"
-          : "Enter a valid Gmail and a password of at least 6 characters.",
+          ? "সঠিক জিমেইল ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।"
+          : "Enter a valid Gmail and a password of at least 8 characters.",
       );
       return;
     }
@@ -114,17 +117,28 @@ export default function LoginPage() {
             >
               {bn ? "পাসওয়ার্ড" : "Password"} <span className="text-pink-300">*</span>
             </label>
-            <input
-              id="login-password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => {
-                setPassword(event.target.value);
-                if (state === "error") setState("idle");
-              }}
-              className="h-11 w-full rounded-control border border-white/25 bg-white/5 px-3 text-base text-white focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-400/30"
-            />
+            <div className="relative">
+              <input
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  if (state === "error") setState("idle");
+                }}
+                className="h-11 w-full rounded-control border border-white/25 bg-white/5 px-3 pr-11 text-base text-white focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-400/30"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-white/60 transition-colors hover:text-white"
+              >
+                {showPassword ? <EyeOffIcon className="size-5" /> : <EyeIcon className="size-5" />}
+              </button>
+            </div>
           </div>
 
           <CommunityActionFrame className="w-full">

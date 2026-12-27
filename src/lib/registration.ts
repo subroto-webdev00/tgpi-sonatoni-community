@@ -20,9 +20,19 @@ export function saveRegistration(_values: Omit<Registration, "at">): void {
   if (typeof window === "undefined") return;
   try { window.localStorage.setItem(REGISTRATION_KEY, "1"); window.dispatchEvent(new Event(REGISTRATION_EVENT)); } catch { /* Storage can be disabled. */ }
 }
-export async function saveRegistrationRemote(values: Omit<Registration, "at">, password = ""): Promise<"ok" | "duplicate" | "error"> {
-  try { const response = await fetch("/api/registrations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...values, password }) }); return response.ok ? "ok" : "error"; }
-  catch { return "error"; }
+export async function saveRegistrationRemote(values: Omit<Registration, "at">, password = ""): Promise<{ ok: boolean; code: string }> {
+  try {
+    const response = await fetch("/api/registrations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...values, password }) });
+    if (response.ok) return { ok: true, code: "ok" };
+    let code = `http_${response.status}`;
+    try {
+      const data = await response.json() as { error?: string };
+      if (data?.error) code = data.error;
+    } catch { /* ignore parse errors */ }
+    return { ok: false, code };
+  } catch {
+    return { ok: false, code: "network_error" };
+  }
 }
 export function clearRegistration(): void {
   if (typeof window === "undefined") return;

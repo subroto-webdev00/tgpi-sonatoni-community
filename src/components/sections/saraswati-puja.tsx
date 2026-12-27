@@ -254,8 +254,10 @@ export function SaraswatiPuja() {
                   {c.galleryTitle[locale]}
                 </h3>
 
-                <p className="mt-1 text-xs font-semibold tracking-[0.2em] text-pink-400">
-                  OUR GALLERY
+                <p className="mt-2 text-sm font-semibold text-pink-300 sm:text-base">
+                  {locale === "bn"
+                    ? "বিগত বছরের পূজার কিছু স্মৃতি"
+                    : "Memories from past pujas"}
                 </p>
               </div>
 

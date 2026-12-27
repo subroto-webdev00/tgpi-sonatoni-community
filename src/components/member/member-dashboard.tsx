@@ -92,6 +92,16 @@ export function MemberDashboard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),
       });
+      if (response.status === 429) {
+        setState("error");
+        setNotice(bn ? "৬০ মিনিটে সর্বোচ্চ ৭টি বার্তা পাঠানো যাবে। পরে আবার চেষ্টা করুন।" : "You can send up to 7 messages in 60 minutes. Please try later.");
+        return;
+      }
+      if (response.status === 409) {
+        setState("error");
+        setNotice(bn ? "একই বার্তা অল্প সময়ের মধ্যে আবার পাঠানো হয়েছে।" : "The same comment was sent recently.");
+        return;
+      }
       if (!response.ok) throw new Error("failed");
       setMessage("");
       setState("ok");

@@ -268,6 +268,11 @@
   will-change: transform;
 }
 
+.registration-submit-frame .community-border-spin {
+  background: conic-gradient(from 90deg at 50% 50%, #f9a8d4 0deg, #ec4899 75deg, transparent 125deg 360deg);
+  animation: community-border-spin 1.8s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .community-border-spin {
     animation: none;

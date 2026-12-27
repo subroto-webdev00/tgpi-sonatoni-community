@@ -1,4 +1,5 @@
 import { listComments } from "@/lib/db/comments";
+import { getMemberRegistration } from "@/lib/auth/require-member";
 import { CommunityComments } from "./community-comments";
 
 /**
@@ -6,6 +7,14 @@ import { CommunityComments } from "./community-comments";
  * Put it inside <Suspense> so the rest of the page is not blocked.
  */
 export async function MemberCommentsSection() {
-  const comments = await listComments();
-  return <CommunityComments comments={comments} />;
+  const [comments, member] = await Promise.all([
+    listComments(),
+    getMemberRegistration(),
+  ]);
+  return (
+    <CommunityComments
+      comments={comments}
+      showMemberDashboard={Boolean(member)}
+    />
+  );
 }

@@ -32,17 +32,34 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS admins_email_lower_unique_idx ON admins (lower(email));
 
--- Comments that registered members write about the website.
+-- Comments about the website. Registered members (registration_id) and
+-- visitors (registration_id NULL, with roll and email) can both write them.
 CREATE TABLE IF NOT EXISTS member_comments (
   id BIGSERIAL PRIMARY KEY,
-  registration_id BIGINT NOT NULL REFERENCES registrations (id) ON DELETE CASCADE,
+  registration_id BIGINT REFERENCES registrations (id) ON DELETE CASCADE,
   name TEXT NOT NULL,
+  roll TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL DEFAULT '',
   message TEXT NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE INDEX IF NOT EXISTS member_comments_created_at_idx
   ON member_comments (created_at DESC);
+ALTER TABLE member_comments ADD COLUMN IF NOT EXISTS mobile TEXT NOT NULL DEFAULT '';
+
+-- Private messages submitted from the student-support section.
+CREATE TABLE IF NOT EXISTS student_support_messages (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL DEFAULT '',
+  roll TEXT NOT NULL DEFAULT '',
+  mobile TEXT NOT NULL DEFAULT '',
+  message TEXT NOT NULL CHECK (char_length(btrim(message)) BETWEEN 3 AND 1000),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS student_support_messages_created_at_idx
+  ON student_support_messages (created_at DESC, id DESC);
 
 -- Committee members shown right after the About section.
 CREATE TABLE IF NOT EXISTS committee_members (
@@ -145,6 +162,26 @@ CREATE TABLE IF NOT EXISTS auth_rate_limits (
 );
 CREATE INDEX IF NOT EXISTS auth_rate_limits_window_idx ON auth_rate_limits (window_started_at);
 
+-- Shared, atomic rolling windows for all public and member message endpoints.
+CREATE TABLE IF NOT EXISTS message_submission_quotas (
+  key_hash TEXT PRIMARY KEY,
+  event_times TIMESTAMPTZ[] NOT NULL DEFAULT ARRAY[]::timestamptz[],
+  last_request_id UUID NOT NULL,
+  last_allowed BOOLEAN NOT NULL DEFAULT false,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS message_submission_quotas_updated_idx
+  ON message_submission_quotas (updated_at);
+
+CREATE TABLE IF NOT EXISTS message_submission_fingerprints (
+  actor_hash TEXT NOT NULL,
+  fingerprint_hash TEXT NOT NULL,
+  submitted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (actor_hash, fingerprint_hash)
+);
+CREATE INDEX IF NOT EXISTS message_submission_fingerprints_submitted_idx
+  ON message_submission_fingerprints (submitted_at);
+
 -- These indexes close concurrent duplicate-registration races. Check existing
 -- data for duplicates first; this migration intentionally never deletes rows.
 CREATE UNIQUE INDEX IF NOT EXISTS registrations_roll_unique_idx
@@ -155,3 +192,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS registrations_whatsapp_unique_idx
   ON registrations ((CASE WHEN regexp_replace(whatsapp, '\D', '', 'g') LIKE '8801%' THEN '0' || substr(regexp_replace(whatsapp, '\D', '', 'g'), 4) ELSE regexp_replace(whatsapp, '\D', '', 'g') END)) WHERE regexp_replace(whatsapp, '\D', '', 'g') <> '';
 ALTER TABLE admins ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE registrations ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;
+
+-- Query indexes used by the admin panel and public pages.
+CREATE INDEX IF NOT EXISTS expense_proofs_expense_id_idx ON expense_proofs (expense_id);
+CREATE INDEX IF NOT EXISTS member_comments_registration_created_idx ON member_comments (registration_id, created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS registrations_status_created_idx ON registrations (status, created_at DESC);
+CREATE INDEX IF NOT EXISTS committee_members_published_order_idx ON committee_members (display_order ASC, id ASC) WHERE published = true;
+CREATE INDEX IF NOT EXISTS puja_organizers_published_year_order_idx ON puja_organizers (year ASC, display_order ASC, id ASC) WHERE published = true;

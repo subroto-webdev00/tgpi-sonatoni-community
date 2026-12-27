@@ -13,7 +13,7 @@ export async function GET(request: Request) {
       semester: url.searchParams.get("semester") ?? "",
       group: url.searchParams.get("group") ?? "",
     });
-    return NextResponse.json({ ok: true, rows });
+    return NextResponse.json({ ok: true, rows }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return serverError("GET /api/admin/volunteers", error);
   }

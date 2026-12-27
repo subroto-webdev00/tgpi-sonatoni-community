@@ -10,16 +10,16 @@ import { Container } from "@/components/ui/container";
 import {
   FacebookIcon,
   MailIcon,
+  MessengerIcon,
   PhoneIcon,
   WhatsAppIcon,
-  YoutubeIcon,
 } from "@/components/ui/icons";
 import Image from "next/image";
 import AdminPanelLink from "./AdminPanelLink";
 
 const socialIcons = {
   facebook: FacebookIcon,
-  youtube: YoutubeIcon,
+  messenger: MessengerIcon,
   whatsapp: WhatsAppIcon,
 } as const;
 
@@ -156,7 +156,7 @@ export function Footer() {
                 className={linkClass}
                 lang="en"
               >
-                {contact.phone}
+                {contact.whatsappDisplay}
               </a>
             </li>
           </ul>
@@ -183,9 +183,6 @@ export function Footer() {
               © {siteConfig.copyrightYear} {siteConfig.name[locale]}. {t.footer.rights}
             </p>
             <AdminPanelLink label={t.footer.adminPanel} />
-            <p className="text-white/45">
-              TPI Sonatoni Community · TGPI Sonatoni Community · Thakurgaon Hindu Community · Thakurgaon Polytechnic Hindu Community
-            </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <p>

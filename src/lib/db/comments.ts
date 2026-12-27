@@ -22,6 +22,23 @@ export async function insertComment(
   return Number(rows[0]?.id ?? 0);
 }
 
+/** Insert one comment from a website visitor (no member account). */
+export async function insertPublicComment(input: {
+  name: string;
+  roll: string;
+  email: string;
+  mobile: string;
+  message: string;
+}): Promise<number> {
+  const sql = getSql();
+  const rows = await sql`
+    INSERT INTO member_comments (registration_id, name, roll, email, mobile, message)
+    VALUES (NULL, ${input.name}, ${input.roll}, ${input.email}, ${input.mobile}, ${input.message})
+    RETURNING id
+  `;
+  return Number(rows[0]?.id ?? 0);
+}
+
 /** Newest comments first. Empty list when the database is not set up yet. */
 export async function listComments(limit = 12): Promise<MemberComment[]> {
   if (!process.env.DATABASE_URL) return [];
@@ -45,6 +62,39 @@ export async function listComments(limit = 12): Promise<MemberComment[]> {
   }
 }
 
+export type AdminComment = {
+  id: number;
+  name: string;
+  roll: string;
+  email: string;
+  mobile: string;
+  message: string;
+  createdAt: string;
+};
+
+/** Contact details are returned only by the admin messages endpoint. */
+export async function listAdminComments(limit = 200): Promise<AdminComment[]> {
+  if (!process.env.DATABASE_URL) return [];
+  try {
+    const sql = getSql();
+    const rows = await sql.query(
+      "SELECT comments.id, comments.name, COALESCE(NULLIF(comments.roll, ''), registrations.roll, '') AS roll, COALESCE(NULLIF(comments.email, ''), registrations.email, '') AS email, COALESCE(NULLIF(comments.mobile, ''), registrations.whatsapp, '') AS mobile, comments.message, comments.created_at FROM member_comments AS comments LEFT JOIN registrations ON registrations.id = comments.registration_id ORDER BY comments.created_at DESC, comments.id DESC LIMIT $1",
+      [limit],
+    );
+    return rows.map((row) => ({
+      id: Number(row.id),
+      name: String(row.name ?? ""),
+      roll: String(row.roll ?? ""),
+      email: String(row.email ?? ""),
+      mobile: String(row.mobile ?? ""),
+      message: String(row.message ?? ""),
+      createdAt: new Date(row.created_at as string).toISOString(),
+    }));
+  } catch (error) {
+    console.error("listAdminComments failed", error);
+    return [];
+  }
+}
 /** Comments written by one member, newest first. */
 export async function listCommentsByMember(
   registrationId: number,

@@ -222,8 +222,8 @@ export const home = {
       "Our aim is to build unity and brotherhood among students, run the puja in a beautiful and orderly way, stand by one another in danger and need, and build a healthy, compassionate and culturally rich community.",
     ),
     messageThird: l(
-      "সকল সনাতনী শিক্ষার্থীর প্রতি আমাদের আন্তরিক আহ্বান—আপনারা কমিউনিটি সংগঠনের সঙ্গে যুক্ত থাকুন। পারস্পরিক যোগাযোগ বজায় রাখুন এবং বিভিন্ন কার্যক্রমে সক্রিয়ভাবে অংশগ্রহণ করুন।",
-      "Our sincere call to every Sanatani student: stay connected with the community. Keep in touch with one another and take an active part in our activities.",
+      "আমাদের ছোট ভাই ও বোনদের প্রতি আমাদের একটি আহ্বান—আমরা যা গড়ে তুলেছি, তোমরা তার সুষ্ঠু সংরক্ষণ করো এবং এই ঐতিহ্যকে আরও সুন্দর করে আগামী দিনে এগিয়ে নিয়ে যাও।",
+      "And to our younger brothers and sisters we say: protect and preserve what we have built, and carry this tradition forward to a brighter tomorrow.",
     ),
     messageClosing: l(
       "ঐক্য, ভ্রাতৃত্ব ও সহযোগিতায় এগিয়ে যাক আমাদের কমিউনিটি।",
@@ -443,7 +443,7 @@ export const home = {
       group: l("গ্রুপের নাম", "Group name"),
       whatsapp: l("01XXXXXXXXX", "01XXXXXXXXX"),
       email: l("example@gmail.com", "example@gmail.com"),
-      password: l("কমপক্ষে ১২ অক্ষর", "At least 12 characters"),
+      password: l("কমপক্ষে ৮ অক্ষর", "At least 8 characters"),
       select: l("নির্বাচন করুন", "Select"),
     },
     shifts: [
@@ -458,8 +458,8 @@ export const home = {
     ),
     formDashboard: l("অনুমোদনের পর লগইন করুন", "Log in after approval"),
     formError: l(
-      "সব ঘর সঠিকভাবে পূরণ করুন। সঠিক জিমেইল, কমপক্ষে ১২ অক্ষরের পাসওয়ার্ড ও ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর দিন।",
-      "Fill every field. Give a valid Gmail, a password of at least 12 characters and an 11-digit WhatsApp number.",
+      "সব ঘর সঠিকভাবে পূরণ করুন। সঠিক জিমেইল, কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড ও ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর দিন।",
+      "Fill every field. Give a valid Gmail, a password of at least 8 characters and an 11-digit WhatsApp number.",
     ),
     formDuplicate: l(
       "এই রোল, জিমেইল বা হোয়াটসঅ্যাপ নম্বর দিয়ে আগে থেকেই রেজিস্ট্রেশন আছে।",

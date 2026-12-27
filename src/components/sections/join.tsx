@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/community-action";
 
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useSyncExternalStore, useState, type ChangeEvent, type FormEvent } from "react";
 import { saveRegistrationRemote } from "@/lib/registration";
 import { siteConfig } from "@/config/site";
 import { home } from "@/content/home";
@@ -44,23 +44,30 @@ const EMPTY: Fields = {
 };
 
 const inputClass =
-  "h-11 w-full rounded-control border border-white/25 bg-surface/10 px-3 text-base text-white shadow-none transition placeholder:text-white/40 hover:border-white/40 focus:border-gold-300 focus:outline-none focus:ring-2 focus:ring-gold-300/40";
-const labelClass = "mb-1.5 block text-sm font-medium text-primary-100";
+  "h-11 w-full rounded-none border border-white/20 bg-white/10 px-3 text-base text-white shadow-none transition placeholder:text-white/60 hover:border-white/50 focus:border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-300/20";
+const labelClass = "mb-1.5 block text-sm font-semibold text-white";
 
 export function Join() {
   const { locale } = useLanguage();
   const c = home.join;
   const [values, setValues] = useState<Fields>(EMPTY);
   const [showPassword, setShowPassword] = useState(false);
-  const [status, setStatus] = useState<
+    const [status, setStatus] = useState<
     "idle" | "saving" | "ok" | "error" | "duplicate" | "save_error"
   >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   function handleChange(key: keyof Fields) {
     return (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
       const value = event.target.value;
       setValues((prev) => ({ ...prev, [key]: value }));
       if (status !== "idle") setStatus("idle");
+      if (errorMessage) setErrorMessage("");
     };
   }
 
@@ -71,7 +78,7 @@ export function Join() {
     const filled = Object.values(values).every((value) => value.trim().length > 0);
     const digits = values.whatsapp.replace(/\D/g, "");
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim());
-    if (!filled || digits.length !== 11 || !emailOk || values.password.length < 12) {
+    if (!filled || digits.length !== 11 || !emailOk || values.password.length < 8) {
       setStatus("error");
       return;
     }
@@ -90,22 +97,45 @@ export function Join() {
     // Save to the database first. The success notice shows only when the
     // row is really stored.
     setStatus("saving");
-    const saved = await saveRegistrationRemote(record, values.password);
-    if (saved === "duplicate") {
+        const saved = await saveRegistrationRemote(record, values.password);
+    if (saved.ok) {
+      setStatus("ok");
+      return;
+    }
+    const code = saved.code;
+    let message = "";
+    if (code === "registration_unavailable") {
+      message = c.formDuplicate[locale];
       setStatus("duplicate");
-      return;
-    }
-    if (saved === "error") {
+    } else if (code === "invalid_fields") {
+      message = c.formError[locale];
+      setStatus("error");
+    } else if (code === "rate_limited") {
+      message = locale === "bn" ? "অনেকবার চেষ্টা করেছেন। কিছুক্ষণ পর আবার চেষ্টা করুন।" : "Too many attempts. Try again after a while.";
       setStatus("save_error");
-      return;
+    } else if (code === "forbidden_origin") {
+      message = locale === "bn" ? "অনুরোধ গ্রহণ করা যায়নি (origin)। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।" : "Request not accepted (origin). Refresh the page and try again.";
+      setStatus("save_error");
+    } else if (code === "temporarily_unavailable" || code.startsWith("http_5")) {
+      message = locale === "bn" ? "সার্ভার সমস্যা হচ্ছে। ইন্টারনেট দেখে কিছুক্ষণ পর আবার চেষ্টা করুন।" : "Server problem. Check your connection and try again later.";
+      setStatus("save_error");
+    } else if (code === "invalid_request") {
+      message = locale === "bn" ? "অনুরোধ সঠিক নয়। সব ঘর ঠিকভাবে পূরণ করে আবার চেষ্টা করুন।" : "Invalid request. Fill all fields correctly and try again.";
+      setStatus("error");
+    } else if (code === "network_error") {
+      message = locale === "bn" ? "ইন্টারনেট সংযোগ পাওয়া যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।" : "No internet connection. Check your connection and try again.";
+      setStatus("save_error");
+    } else {
+      message = c.formSaveError[locale];
+      setStatus("save_error");
     }
+    setErrorMessage(message);
+    return;
 
-    // Session cookie is the only member credential; localStorage keeps no PII.
-    setStatus("ok");
   }
 
   return (
-    <Section id="join" tone="dark" className="pb-0">
+    <Section id="join" tone="dark" className="pb-12 md:pb-16">
       <LogoMark className="pointer-events-none absolute -left-16 -top-16 -z-10 size-72 opacity-10" />
       <LogoMark className="pointer-events-none absolute -bottom-20 -right-10 -z-10 size-80 opacity-10" />
       <div
@@ -125,7 +155,7 @@ export function Join() {
           </span>
         </h2>
         <div className="mx-auto mt-5 h-1 w-16 rounded-pill bg-gold-400" aria-hidden="true" />
-        <p className="mt-5 text-lg text-primary-100">{c.description[locale]}</p>
+        <p className="mt-5 text-lg text-white/85">{c.description[locale]}</p>
 
         <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <CommunityActionFrame><Button href={siteConfig.links.facebookGroup} variant="secondary" size="lg" className={communityActionClass}>
@@ -153,21 +183,25 @@ export function Join() {
       {/* Join request form */}
       <Reveal
         id="join-form"
-        className="mx-auto mt-12 max-w-3xl scroll-mt-24 rounded-card border border-white/15 bg-surface/5 p-6 text-left shadow-card backdrop-blur-sm sm:p-8"
+        className="relative mx-auto mt-12 max-w-3xl scroll-mt-24 overflow-hidden rounded-none border border-pink-400/30 bg-gradient-to-br from-[#221528] to-[#17151F] p-6 text-left text-white shadow-[0_8px_35px_rgba(0,0,0,0.25)] backdrop-blur-sm sm:p-8"
       >
-        {status === "ok" ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-pink-400 via-fuchsia-400 to-violet-500"
+        />
+        {mounted && status === "ok" ? (
           <div className="py-6 text-center" role="status" aria-live="polite">
             <h3 className="text-subheading font-bold text-white">
               {c.formSuccess[locale]}
             </h3>
-            <CommunityActionFrame><Button href="/login" variant="secondary" size="lg" className={communityActionClass}>
+            <Button href="/login" variant="secondary" size="lg" className={`${communityActionClass} mt-4`}>
               {c.formDashboard[locale]}
-            </Button></CommunityActionFrame>
+            </Button>
           </div>
         ) : (
           <>
         <h3 className="text-subheading font-bold text-white">{c.formTitle[locale]}</h3>
-        <p className="mt-2 text-sm text-primary-100">{c.formNote[locale]}</p>
+        <p className="mt-2 text-sm text-white/75">{c.formNote[locale]}</p>
 
         <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2" noValidate>
           <div>
@@ -331,7 +365,7 @@ export function Join() {
                 name="password"
                 type={showPassword ? "text" : "password"}
                 required
-                minLength={12}
+                minLength={8}
                 autoComplete="new-password"
                 value={values.password}
                 onChange={handleChange("password")}
@@ -355,7 +389,7 @@ export function Join() {
           </div>
 
           <div className="flex items-end">
-            <CommunityActionFrame className="w-full">
+            <CommunityActionFrame className="registration-submit-frame w-full">
               <Button
                 type="submit"
                 variant="secondary"
@@ -395,7 +429,7 @@ export function Join() {
                 <span className="text-red-300">{c.formDuplicate[locale]}</span>
               ) : null}
               {status === "save_error" ? (
-                <span className="text-red-300">{c.formSaveError[locale]}</span>
+                <span className="text-red-300">{errorMessage || c.formSaveError[locale]}</span>
               ) : null}
             </p>
           </div>

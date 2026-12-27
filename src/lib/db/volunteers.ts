@@ -64,6 +64,40 @@ export async function listVolunteers(
   }
 }
 
+export type RecentRegistration = {
+  id: number;
+  name: string;
+  department: string;
+  volunteer: boolean;
+  createdAt: string;
+};
+
+/** Latest registrations only, for the admin dashboard. */
+export async function listRecentRegistrations(
+  limit = 6,
+): Promise<RecentRegistration[]> {
+  if (!process.env.DATABASE_URL) return [];
+  try {
+    const sql = getSql();
+    const rows = await sql`
+      SELECT id, name, department, volunteer, created_at
+      FROM registrations
+      ORDER BY created_at DESC
+      LIMIT ${limit}
+    `;
+    return rows.map((row) => ({
+      id: Number(row.id),
+      name: String(row.name),
+      department: String(row.department),
+      volunteer: Boolean(row.volunteer),
+      createdAt: new Date(row.created_at as string).toISOString(),
+    }));
+  } catch (error) {
+    console.error("listRecentRegistrations failed", error);
+    return [];
+  }
+}
+
 export async function updateVolunteerStatus(
   id: number,
   status: "pending" | "approved" | "rejected",

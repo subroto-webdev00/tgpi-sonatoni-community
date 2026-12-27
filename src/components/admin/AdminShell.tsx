@@ -76,7 +76,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
                 {adminModules
                   .filter((m) => m.group === group.id)
                   .map(({ href, label, icon: Icon }) => {
-                    const active = findAdminModule(pathname)?.href === href;
+                    const active = current?.href === href;
                     return (
                       <li key={href}>
                         <Link

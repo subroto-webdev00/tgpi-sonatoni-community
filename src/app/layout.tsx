@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { defaultLocale } from "@/lib/i18n";
-import { PublicChrome } from "@/components/layout/public-chrome";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import "./globals.css";
 
@@ -90,9 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${atma.variable}`}
     >
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
-        <LanguageProvider>
-          <PublicChrome>{children}</PublicChrome>
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

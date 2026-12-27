@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/config/site";
-import {
-  CommunityActionFrame,
-  communityActionClass,
-} from "@/components/ui/community-action";
-import { Button } from "@/components/ui/button";
-import { HeartIcon, MessengerIcon } from "@/components/ui/icons";
+import { HeartIcon } from "@/components/ui/icons";
 import { VolunteerForm } from "@/components/sections/volunteer-form";
 
 /**
@@ -80,23 +74,6 @@ export function VolunteerCta({
         </div>
         <div className="max-h-[70dvh] overflow-y-auto px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
           {open && <VolunteerForm />}
-
-          {/* Messenger group link so volunteers can join the group */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-            <p className="text-sm text-muted">
-              মেসেঞ্জার গ্রুপে যুক্ত হয়ে কমিটির সাথে যোগাযোগ রাখুন।
-            </p>
-            <CommunityActionFrame>
-              <Button
-                href={siteConfig.links.volunteerMessengerGroup}
-                size="lg"
-                className={communityActionClass}
-              >
-                <MessengerIcon className="size-5" />
-                মেসেঞ্জার গ্রুপে যোগ দিন
-              </Button>
-            </CommunityActionFrame>
-          </div>
         </div>
       </dialog>
     </>

@@ -25,8 +25,9 @@ export const siteConfig = {
     } satisfies Localized,
     email: "student0cse11@gmail.com",
     phone: "01902205965",
-    /** WhatsApp number that receives join requests. Digits only, with country code. */
-    whatsapp: "8801902205965",
+    /** WhatsApp number shown in the footer. Digits only, with country code. */
+    whatsapp: "8801762411698",
+    whatsappDisplay: "01762411698",
   },
 
   // TODO: replace with the community's real Facebook group and Messenger group invite links.
@@ -41,7 +42,7 @@ export const siteConfig = {
   // TODO: replace with the community's real social pages.
   socials: [
     { key: "facebook", label: "Facebook", href: "https://www.facebook.com/groups/1177658088347727/" },
-    { key: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
+    { key: "messenger", label: "Messenger", href: "https://m.me/j/AbYXsGUH0rj2bbiS/" },
     { key: "whatsapp", label: "WhatsApp", href: "https://chat.whatsapp.com/I3ADVGnhqNY3PthvtD4j0v?s=cl&p=a&iam=2" },
   ],
 

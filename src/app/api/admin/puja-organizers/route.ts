@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       ok: true,
       rows: await listAllPujaOrganizers(),
-    });
+    }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return serverError("GET /api/admin/puja-organizers", error);
   }

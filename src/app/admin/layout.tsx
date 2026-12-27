@@ -5,6 +5,9 @@ import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth/require-admin";
 import AdminShell from "@/components/admin/AdminShell";
 export const metadata: Metadata = { title: { default: "অ্যাডমিন প্যানেল | TGPI Sanatani Community", template: "%s | অ্যাডমিন প্যানেল" }, robots: { index: false, follow: false } };
+
+// Admin pages must wait for the session check and redirect before they render.
+export const instant = false;
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const pathname = (await headers()).get("x-admin-pathname");
   if (pathname !== "/admin/login") {

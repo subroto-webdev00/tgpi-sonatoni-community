@@ -20,7 +20,7 @@ export function normalizeBangladeshPhone(value: unknown): string | null {
 }
 
 export function validNewPassword(value: unknown): value is string {
-  return typeof value === "string" && value.length >= 12 && value.length <= 128 &&
+  return typeof value === "string" && value.length >= 8 && value.length <= 128 &&
     !COMMON_PASSWORDS.has(value.toLowerCase());
 }
 

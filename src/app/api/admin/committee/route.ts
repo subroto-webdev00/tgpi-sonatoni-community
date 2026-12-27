@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   const denied = await requireAdmin(request, ["super_admin", "moderator", "editor"] as const);
   if (denied) return denied;
   try {
-    return NextResponse.json({ ok: true, rows: await listAllCommitteeMembers() });
+    return NextResponse.json({ ok: true, rows: await listAllCommitteeMembers() }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return serverError("GET /api/admin/committee", error);
   }

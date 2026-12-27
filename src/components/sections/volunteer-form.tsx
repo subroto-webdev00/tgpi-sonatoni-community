@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
+import { MessengerIcon } from "@/components/ui/icons";
 import {
   CommunityActionFrame,
   communityActionClass,
@@ -199,23 +201,39 @@ export function VolunteerForm() {
           নম্বরটি শুধু কমিটি দেখবে, ওয়েবসাইটে প্রকাশ হবে না।
         </p>
       </div>
-
-      <div className="sm:col-span-2">
-        <CommunityActionFrame>
+      <div>
+        <p className="mb-1.5 text-sm font-medium text-foreground opacity-0" aria-hidden="true">
+          জমা
+        </p>
+        <Button
+          type="submit"
+          size="lg"
+          disabled={status === "saving"}
+          className={communityActionClass}
+        >
+          {status === "saving" ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Send className="size-4" />
+          )}
+          {status === "saving" ? "পাঠানো হচ্ছে…" : "জমা দিন"}
+        </Button>
+      </div>
+      <div>
+        <p className="mb-1.5 text-sm font-medium text-foreground">গ্রুপ লিংক</p>
+        <CommunityActionFrame className="w-full">
           <Button
-            type="submit"
+            href={siteConfig.links.volunteerMessengerGroup}
             size="lg"
-            disabled={status === "saving"}
             className={communityActionClass}
           >
-            {status === "saving" ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <Send className="size-4" />
-            )}
-            {status === "saving" ? "পাঠানো হচ্ছে…" : "জমা দিন"}
+            <MessengerIcon className="size-5" />
+            মেসেঞ্জার গ্রুপে যোগ দিন
           </Button>
         </CommunityActionFrame>
+      </div>
+
+      <div className="sm:col-span-2">
         <p
           role="status"
           aria-live="polite"
