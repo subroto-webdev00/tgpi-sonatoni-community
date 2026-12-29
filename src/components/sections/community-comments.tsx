@@ -277,8 +277,8 @@ export function CommunityComments({
                   >
                     {notice === "success"
                       ? bn
-                        ? "ধন্যবাদ! আপনার মন্তব্য জমা হয়েছে।"
-                        : "Thank you! Your comment was submitted."
+                        ? "ধন্যবাদ! আপনার মন্তব্য জমা হয়েছে। অনুমোদনের পর তা প্রকাশ হবে।"
+                        : "Thank you! Your comment was submitted. It will appear after approval."
                       : notice === "invalid"
                         ? bn
                           ? "নাম, রোল, সঠিক ইমেইল, মোবাইল নম্বর ও মন্তব্য লিখুন।"

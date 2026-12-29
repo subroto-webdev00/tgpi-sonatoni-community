@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS member_comments (
 CREATE INDEX IF NOT EXISTS member_comments_created_at_idx
   ON member_comments (created_at DESC);
 ALTER TABLE member_comments ADD COLUMN IF NOT EXISTS mobile TEXT NOT NULL DEFAULT '';
+ALTER TABLE member_comments ADD COLUMN IF NOT EXISTS approved BOOLEAN NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS member_comments_approved_created_at_idx ON member_comments (approved, created_at DESC);
 
 -- Private messages submitted from the student-support section.
 CREATE TABLE IF NOT EXISTS student_support_messages (

@@ -47,6 +47,7 @@ export async function listComments(limit = 12): Promise<MemberComment[]> {
     const rows = await sql`
       SELECT id, name, message, created_at
       FROM member_comments
+      WHERE approved = true
       ORDER BY created_at DESC
       LIMIT ${limit}
     `;
@@ -69,6 +70,7 @@ export type AdminComment = {
   email: string;
   mobile: string;
   message: string;
+  approved: boolean;
   createdAt: string;
 };
 
@@ -78,7 +80,7 @@ export async function listAdminComments(limit = 200): Promise<AdminComment[]> {
   try {
     const sql = getSql();
     const rows = await sql.query(
-      "SELECT comments.id, comments.name, COALESCE(NULLIF(comments.roll, ''), registrations.roll, '') AS roll, COALESCE(NULLIF(comments.email, ''), registrations.email, '') AS email, COALESCE(NULLIF(comments.mobile, ''), registrations.whatsapp, '') AS mobile, comments.message, comments.created_at FROM member_comments AS comments LEFT JOIN registrations ON registrations.id = comments.registration_id ORDER BY comments.created_at DESC, comments.id DESC LIMIT $1",
+      "SELECT comments.id, comments.name, COALESCE(NULLIF(comments.roll, ''), registrations.roll, '') AS roll, COALESCE(NULLIF(comments.email, ''), registrations.email, '') AS email, COALESCE(NULLIF(comments.mobile, ''), registrations.whatsapp, '') AS mobile, comments.message, comments.approved, comments.created_at FROM member_comments AS comments LEFT JOIN registrations ON registrations.id = comments.registration_id ORDER BY comments.created_at DESC, comments.id DESC LIMIT $1",
       [limit],
     );
     return rows.map((row) => ({
@@ -88,6 +90,7 @@ export async function listAdminComments(limit = 200): Promise<AdminComment[]> {
       email: String(row.email ?? ""),
       mobile: String(row.mobile ?? ""),
       message: String(row.message ?? ""),
+      approved: Boolean(row.approved),
       createdAt: new Date(row.created_at as string).toISOString(),
     }));
   } catch (error) {
@@ -95,6 +98,34 @@ export async function listAdminComments(limit = 200): Promise<AdminComment[]> {
     return [];
   }
 }
+/** Approve a comment so it shows on the public website. */
+export async function approveComment(id: number): Promise<boolean> {
+  try {
+    const sql = getSql();
+    const rows = await sql`
+      UPDATE member_comments SET approved = true WHERE id = ${id} RETURNING id
+    `;
+    return rows.length > 0;
+  } catch (error) {
+    console.error("approveComment failed", error);
+    return false;
+  }
+}
+
+/** Delete a comment. */
+export async function deleteComment(id: number): Promise<boolean> {
+  try {
+    const sql = getSql();
+    const rows = await sql`
+      DELETE FROM member_comments WHERE id = ${id} RETURNING id
+    `;
+    return rows.length > 0;
+  } catch (error) {
+    console.error("deleteComment failed", error);
+    return false;
+  }
+}
+
 /** Comments written by one member, newest first. */
 export async function listCommentsByMember(
   registrationId: number,
