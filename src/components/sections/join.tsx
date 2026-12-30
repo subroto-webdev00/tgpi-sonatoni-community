@@ -180,7 +180,7 @@ export function Join({ signedIn = false }: { signedIn?: boolean }) {
         </div>
 
         {signedIn && (
-          <div className="mt-6">
+          <div className="mt-6 flex justify-center">
             <CommunityActionFrame>
               <Button href="/member" variant="secondary" size="lg" className={communityActionClass}>
                 {locale === "bn" ? "আপনার ড্যাশবোর্ডে যান" : "Go to your dashboard"}
@@ -190,7 +190,8 @@ export function Join({ signedIn = false }: { signedIn?: boolean }) {
         )}
       </Reveal>
 
-      {/* Join request form */}
+      {/* Join request form — hidden for signed-in members */}
+      {!signedIn && (
       <Reveal
         id="join-form"
         className="relative mx-auto mt-12 max-w-3xl scroll-mt-24 overflow-hidden rounded-none border border-pink-400/30 bg-gradient-to-br from-[#221528] to-[#17151F] p-6 text-left text-white shadow-[0_8px_35px_rgba(0,0,0,0.25)] backdrop-blur-sm sm:p-8"
@@ -447,6 +448,7 @@ export function Join({ signedIn = false }: { signedIn?: boolean }) {
           </>
         )}
       </Reveal>
+      )}
 
     </Section>
   );
