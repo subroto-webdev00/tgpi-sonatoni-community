@@ -86,6 +86,46 @@ export async function updateMemberPassword(id: number, passwordHash: string): Pr
   return rows.length > 0;
 }
 
+export type MemberProfileUpdate = {
+  name: string;
+  department: string;
+  semester: string;
+  shift: string;
+  group: string;
+  whatsapp: string;
+  email: string;
+};
+
+export async function updateMemberProfile(
+  id: number,
+  data: MemberProfileUpdate,
+): Promise<"ok" | "duplicate" | "missing"> {
+  const sql = getSql();
+  const dup = await sql`
+    SELECT 1 FROM registrations
+    WHERE id <> ${id}
+      AND (
+        (${data.email} <> '' AND lower(email) = lower(${data.email}))
+        OR (${data.whatsapp} <> '' AND regexp_replace(whatsapp, '\\D', '', 'g') = regexp_replace(${data.whatsapp}, '\\D', '', 'g'))
+      )
+    LIMIT 1
+  `;
+  if (dup.length > 0) return "duplicate";
+  try {
+    const rows = await sql`
+      UPDATE registrations
+      SET name = ${data.name}, department = ${data.department}, semester = ${data.semester},
+          shift = ${data.shift}, "group" = ${data.group}, whatsapp = ${data.whatsapp}, email = ${data.email}
+      WHERE id = ${id}
+      RETURNING id
+    `;
+    return rows.length > 0 ? "ok" : "missing";
+  } catch (error) {
+    if ((error as { code?: string })?.code === "23505") return "duplicate";
+    throw error;
+  }
+}
+
 export async function countRegistrations(): Promise<number> {
   const sql = getSql();
   const rows = await sql`SELECT count(*)::int AS total FROM registrations`;

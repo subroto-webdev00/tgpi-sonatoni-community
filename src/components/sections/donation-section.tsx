@@ -1,3 +1,4 @@
+import { getMemberRegistration } from "@/lib/auth/require-member";
 import { Donation } from "./donation";
 
 /**
@@ -5,6 +6,7 @@ import { Donation } from "./donation";
  * It always shows the guest view ("অনুদান দিন"); the transparency figures
  * are shown only in the registered member dashboard.
  */
-export function DonationSection() {
-  return <Donation unlocked={false} data={null} />;
+export async function DonationSection() {
+  const member = await getMemberRegistration();
+  return <Donation unlocked={false} data={null} signedIn={Boolean(member)} />;
 }

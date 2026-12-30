@@ -3,7 +3,7 @@ import { About } from "@/components/sections/about";
 import { CommitteeSection } from "@/components/sections/committee-section";
 import { DonationSection } from "@/components/sections/donation-section";
 import { Hero } from "@/components/sections/hero";
-import { Join } from "@/components/sections/join";
+import { JoinSection } from "@/components/sections/join-section";
 import { MemberCommentsSection } from "@/components/sections/member-comments-section";
 import { NoticeTicker } from "@/components/sections/notice-ticker";
 import { PujaOrganizersSection } from "@/components/sections/puja-organizers-section";
@@ -29,7 +29,9 @@ export default function Home() {
       <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
         <DonationSection />
       </Suspense>
-      <Join />
+      <Suspense fallback={null}>
+        <JoinSection />
+      </Suspense>
       <StudentSupport />
       <DeveloperSection />
       {/* Member comments — read from the database, above the footer */}

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BadgeCheck, MessageSquare, Send } from "lucide-react";
+import { BadgeCheck, MessageSquare, Pencil, Send } from "lucide-react";
 import type { MemberComment } from "@/lib/db/comments";
 import type { Donation, Expense, FinanceSummary } from "@/lib/db/finance";
 import { home } from "@/content/home";
@@ -61,6 +61,110 @@ export function MemberDashboard({
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [notice, setNotice] = useState("");
   const [logoutBusy, setLogoutBusy] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [profile, setProfile] = useState({
+    name: member.name,
+    department: member.department,
+    semester: member.semester,
+    shift: member.shift,
+    group: member.group,
+    whatsapp: member.whatsapp,
+    email: member.email,
+  });
+  const [profileState, setProfileState] = useState<"idle" | "saving" | "ok" | "error">("idle");
+  const [profileNotice, setProfileNotice] = useState("");
+
+  const profileInputClass =
+    "h-11 w-full rounded-control border border-border bg-surface px-3 text-base text-foreground shadow-soft transition placeholder:text-muted/60 focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-100 disabled:bg-primary-50";
+
+  function openEdit() {
+    setProfile({
+      name: member.name,
+      department: member.department,
+      semester: member.semester,
+      shift: member.shift,
+      group: member.group,
+      whatsapp: member.whatsapp,
+      email: member.email,
+    });
+    setProfileState("idle");
+    setProfileNotice("");
+    setEditing(true);
+  }
+
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (profileState === "saving") return;
+    const trimmed = {
+      name: profile.name.trim(),
+      department: profile.department.trim(),
+      semester: profile.semester.trim(),
+      shift: profile.shift.trim(),
+      group: profile.group.trim(),
+      whatsapp: profile.whatsapp.trim(),
+      email: profile.email.trim(),
+    };
+    const digits = trimmed.whatsapp.replace(/\D/g, "");
+    const phoneOk = /^(?:880)?01[3-9]\d{8}$/.test(digits);
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed.email);
+    if (
+      !trimmed.name ||
+      !trimmed.department ||
+      !trimmed.semester ||
+      !trimmed.shift ||
+      !trimmed.group ||
+      !phoneOk ||
+      !emailOk
+    ) {
+      setProfileState("error");
+      setProfileNotice(
+        bn
+          ? "সব ঘর সঠিকভাবে পূরণ করুন। সঠিক জিমেইল ও ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর দিন।"
+          : "Fill all fields correctly. Give a valid Gmail and an 11-digit WhatsApp number.",
+      );
+      return;
+    }
+    setProfileState("saving");
+    try {
+      const response = await fetch("/api/member/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(trimmed),
+      });
+      if (response.status === 409) {
+        setProfileState("error");
+        setProfileNotice(
+          bn
+            ? "এই জিমেইল বা হোয়াটসঅ্যাপ নম্বর অন্য এক সদস্যের সাথে আছে।"
+            : "This Gmail or WhatsApp number belongs to another member.",
+        );
+        return;
+      }
+      if (response.status === 429) {
+        setProfileState("error");
+        setProfileNotice(
+          bn ? "অনেকবার চেষ্টা করেছেন। কিছুক্ষণ পর আবার চেষ্টা করুন।" : "Too many attempts. Try again after a while.",
+        );
+        return;
+      }
+      if (response.status === 401) {
+        setProfileState("error");
+        setProfileNotice(bn ? "সেশন শেষ হয়েছে। আবার লগইন করুন।" : "Session expired. Log in again.");
+        return;
+      }
+      if (!response.ok) throw new Error("failed");
+      setProfileState("ok");
+      setProfileNotice(bn ? "তথ্য সংরক্ষণ হয়েছে।" : "Info saved.");
+      setEditing(false);
+      router.refresh();
+    } catch {
+      setProfileState("error");
+      setProfileNotice(
+        bn ? "তথ্য সংরক্ষণ হয়নি। আবার চেষ্টা করুন।" : "Info was not saved. Please try again.",
+      );
+    }
+  }
+
 
   async function logout() {
     setLogoutBusy(true);
@@ -169,6 +273,94 @@ export function MemberDashboard({
             </div>
           ))}
         </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p
+            role="status"
+            aria-live="polite"
+            className={`text-sm ${profileState === "error" ? "text-red-600" : "text-primary-700"}`}
+          >
+            {profileNotice}
+          </p>
+          {!editing && (
+            <button
+              type="button"
+              onClick={openEdit}
+              className="inline-flex h-11 items-center gap-2 rounded-control border border-primary-500 px-4 font-semibold text-primary-800 transition hover:bg-primary-50"
+            >
+              <Pencil className="size-4" />
+              {bn ? "নিজের তথ্য আপডেট করুন" : "Update my info"}
+            </button>
+          )}
+        </div>
+
+        {editing && (
+          <form
+            onSubmit={saveProfile}
+            noValidate
+            className="mt-4 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6"
+          >
+            <h2 className="text-subheading font-bold text-primary-900">
+              {bn ? "নিজের তথ্য আপডেট করুন" : "Update my info"}
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              {bn
+                ? "রোল নম্বর পরিবর্তন করা যায় না। বাকি তথ্য নিজে আপডেট করতে পারবেন।"
+                : "Roll number cannot be changed. You can update the other details."}
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {([
+                { key: "name", label: bn ? "নাম" : "Name", type: "text", autoComplete: "name" },
+                { key: "department", label: bn ? "ডিপার্টমেন্ট" : "Department", type: "text", autoComplete: "off" },
+                { key: "semester", label: bn ? "সেমিস্টার" : "Semester", type: "text", autoComplete: "off" },
+                { key: "shift", label: bn ? "শিফট" : "Shift", type: "text", autoComplete: "off" },
+                { key: "group", label: bn ? "গ্রুপ" : "Group", type: "text", autoComplete: "off" },
+                { key: "whatsapp", label: bn ? "হোয়াটসঅ্যাপ নম্বর" : "WhatsApp number", type: "tel", autoComplete: "tel" },
+                { key: "email", label: bn ? "জিমেইল" : "Gmail", type: "email", autoComplete: "email" },
+              ] as const).map((item) => (
+                <div key={item.key}>
+                  <label htmlFor={`profile-${item.key}`} className="mb-1.5 block text-sm font-medium text-primary-900">
+                    {item.label}
+                  </label>
+                  <input
+                    id={`profile-${item.key}`}
+                    type={item.type}
+                    autoComplete={item.autoComplete}
+                    value={profile[item.key]}
+                    onChange={(event) => {
+                      setProfile((prev) => ({ ...prev, [item.key]: event.target.value }));
+                      if (profileState !== "saving") {
+                        setProfileState("idle");
+                        setProfileNotice("");
+                      }
+                    }}
+                    disabled={profileState === "saving"}
+                    className={profileInputClass}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button type="submit" size="md" disabled={profileState === "saving"}>
+                {profileState === "saving"
+                  ? bn
+                    ? "সংরক্ষণ হচ্ছে…"
+                    : "Saving…"
+                  : bn
+                    ? "সংরক্ষণ করুন"
+                    : "Save"}
+              </Button>
+              <button
+                type="button"
+                onClick={() => setEditing(false)}
+                disabled={profileState === "saving"}
+                className="inline-flex h-11 items-center rounded-control border border-border px-4 font-semibold text-primary-800 transition hover:bg-primary-50 disabled:opacity-60"
+              >
+                {bn ? "বাতিল" : "Cancel"}
+              </button>
+            </div>
+          </form>
+        )}
 
         {/* Donation transparency — only for registered members */}
         <div className="mt-8 rounded-card border border-[#493044] bg-[#0C0A12] p-5 text-white shadow-card sm:p-8">

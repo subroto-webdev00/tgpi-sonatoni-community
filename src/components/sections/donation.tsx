@@ -87,8 +87,10 @@ function LedgerCard({
 export function Donation({
   unlocked,
   data,
+  signedIn = false,
 }: {
   unlocked: boolean;
+  signedIn?: boolean;
   data: {
     summary: FinanceSummary;
     donations: DonationRow[];
@@ -349,14 +351,23 @@ export function Donation({
             <div className="mx-auto mt-3 h-[2px] w-20 bg-gradient-to-r from-transparent via-pink-400 to-transparent" />
             <p className="mx-auto mt-3 max-w-xl text-gray-300">{c.lockedNote[locale]}</p>
             <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <CommunityActionFrame><Button href="#join-form" size="lg" className={communityActionClass}>
-                <UserIcon className="size-5" />
-                {c.lockedCta[locale]}
-              </Button></CommunityActionFrame>
-              <CommunityActionFrame><Button href="/login" variant="secondary" size="lg" className={communityActionClass}>
-                <LockIcon className="size-5" />
-                {c.lockedLogin[locale]}
-              </Button></CommunityActionFrame>
+              {signedIn ? (
+                <CommunityActionFrame><Button href="/member" size="lg" className={communityActionClass}>
+                  <UserIcon className="size-5" />
+                  {locale === "bn" ? "আপনার ড্যাশবোর্ডে যান" : "Go to your dashboard"}
+                </Button></CommunityActionFrame>
+              ) : (
+                <>
+                  <CommunityActionFrame><Button href="#join-form" size="lg" className={communityActionClass}>
+                    <UserIcon className="size-5" />
+                    {c.lockedCta[locale]}
+                  </Button></CommunityActionFrame>
+                  <CommunityActionFrame><Button href="/login" variant="secondary" size="lg" className={communityActionClass}>
+                    <LockIcon className="size-5" />
+                    {c.lockedLogin[locale]}
+                  </Button></CommunityActionFrame>
+                </>
+              )}
             </div>
             <p className="mt-4 text-sm text-gray-500">{c.lockedFooter[locale]}</p>
           </Reveal>

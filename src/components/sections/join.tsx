@@ -47,7 +47,7 @@ const inputClass =
   "h-11 w-full rounded-none border border-white/20 bg-white/10 px-3 text-base text-white shadow-none transition placeholder:text-white/60 hover:border-white/50 focus:border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-300/20";
 const labelClass = "mb-1.5 block text-sm font-semibold text-white";
 
-export function Join() {
+export function Join({ signedIn = false }: { signedIn?: boolean }) {
   const { locale } = useLanguage();
   const c = home.join;
   const [values, setValues] = useState<Fields>(EMPTY);
@@ -178,6 +178,16 @@ export function Join() {
             </Button>
           </CommunityActionFrame>
         </div>
+
+        {signedIn && (
+          <div className="mt-6">
+            <CommunityActionFrame>
+              <Button href="/member" variant="secondary" size="lg" className={communityActionClass}>
+                {locale === "bn" ? "আপনার ড্যাশবোর্ডে যান" : "Go to your dashboard"}
+              </Button>
+            </CommunityActionFrame>
+          </div>
+        )}
       </Reveal>
 
       {/* Join request form */}
