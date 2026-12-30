@@ -61,6 +61,31 @@ export async function findMemberForLogin(email: string) {
   if (!row) return null;
   return { id: Number(row.id), name: String(row.name), roll: String(row.roll), passwordHash: String(row.password_hash ?? ""), sessionVersion: Number(row.session_version ?? 0) };
 }
+export async function findMemberForPasswordReset(email: string, roll: string, whatsapp: string) {
+  const sql = getSql();
+  const rows = await sql`
+    SELECT id FROM registrations
+    WHERE email <> '' AND lower(email) = lower(${email})
+      AND lower(btrim(roll)) = lower(${roll})
+      AND regexp_replace(whatsapp, '\\D', '', 'g') = regexp_replace(${whatsapp}, '\\D', '', 'g')
+      AND status = 'approved' AND volunteer = false
+    LIMIT 1
+  `;
+  const row = rows[0];
+  return row ? { id: Number(row.id) } : null;
+}
+
+export async function updateMemberPassword(id: number, passwordHash: string): Promise<boolean> {
+  const sql = getSql();
+  const rows = await sql`
+    UPDATE registrations
+    SET password_hash = ${passwordHash}, session_version = session_version + 1
+    WHERE id = ${id}
+    RETURNING id
+  `;
+  return rows.length > 0;
+}
+
 export async function countRegistrations(): Promise<number> {
   const sql = getSql();
   const rows = await sql`SELECT count(*)::int AS total FROM registrations`;

@@ -192,6 +192,14 @@ const organizationSchema = {
     "টিজিপিআই সনাতনী কমিউনিটি",
   ],
   url: siteUrl,
+  sameAs: Array.from(
+    new Set([
+      siteConfig.links.facebookGroup,
+      siteConfig.links.messengerGroup,
+      siteConfig.links.whatsappGroup,
+      siteConfig.links.whatsappJoin,
+    ]),
+  ),
   logo: {
     "@type": "ImageObject",
     url: `${siteUrl}/images/logo.webp`,

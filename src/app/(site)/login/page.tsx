@@ -141,6 +141,12 @@ export default function LoginPage() {
             </div>
           </div>
 
+          <p className="text-right text-sm">
+            <Link href="/reset-password" className="font-semibold text-pink-300 underline">
+              {bn ? "পাসওয়ার্ড ভুলে গেছেন?" : "Forgot password?"}
+            </Link>
+          </p>
+
           <CommunityActionFrame className="w-full">
             <button
               type="submit"
