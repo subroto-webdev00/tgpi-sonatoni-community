@@ -15,13 +15,7 @@ const fieldClass =
   "mt-2 min-h-11 w-full border border-white/25 bg-black/25 px-3 py-2 text-sm text-white placeholder:text-gray-400 focus:border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-300/20";
 const fieldLabelClass = "block text-sm font-semibold text-white";
 
-export function CommunityComments({
-  comments,
-  showMemberDashboard,
-}: {
-  comments: MemberComment[];
-  showMemberDashboard: boolean;
-}) {
+export function CommunityComments({ comments }: { comments: MemberComment[] }) {
   const { locale } = useLanguage();
   const bn = locale === "bn";
   const router = useRouter();
@@ -300,16 +294,6 @@ export function CommunityComments({
             </form>
           </div>
         </Reveal>
-
-        {showMemberDashboard && (
-          <div className="mt-8 text-center">
-            <CommunityActionFrame>
-              <Button href="/member" size="lg" className={communityActionClass}>
-                {bn ? "সদস্য ড্যাশবোর্ডে যান" : "Go to member dashboard"}
-              </Button>
-            </CommunityActionFrame>
-          </div>
-        )}
       </Container>
     </section>
   );
