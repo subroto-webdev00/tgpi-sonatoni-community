@@ -456,7 +456,10 @@ export const home = {
       "রেজিস্ট্রেশন অনুরোধ জমা হয়েছে। অনুমোদনের পর লগইন করতে পারবেন।",
       "Your registration request was submitted. You can log in after approval.",
     ),
-    formDashboard: l("অনুমোদনের পর লগইন করুন", "Log in after approval"),
+    formWaiting: l(
+      "অ্যাডমিনের অনুমোদনের জন্য অপেক্ষা করুন। অনুমোদনের পর লগইন করতে পারবেন।",
+      "Wait for admin approval. You can log in after approval.",
+    ),
     formError: l(
       "সব ঘর সঠিকভাবে পূরণ করুন। সঠিক জিমেইল, কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড ও ১১ সংখ্যার হোয়াটসঅ্যাপ নম্বর দিন।",
       "Fill every field. Give a valid Gmail, a password of at least 8 characters and an 11-digit WhatsApp number.",

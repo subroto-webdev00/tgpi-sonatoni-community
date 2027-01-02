@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { defaultLocale } from "@/lib/i18n";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import "./globals.css";
+
 
 // English / Latin font
 const inter = localFont({
@@ -351,6 +353,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             ),
           }}
         />
+        <Analytics />
       </body>
     </html>
   );

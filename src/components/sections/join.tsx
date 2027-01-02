@@ -205,9 +205,9 @@ export function Join({ signedIn = false }: { signedIn?: boolean }) {
             <h3 className="text-subheading font-bold text-white">
               {c.formSuccess[locale]}
             </h3>
-            <Button href="/login" variant="secondary" size="lg" className={`${communityActionClass} mt-4`}>
-              {c.formDashboard[locale]}
-            </Button>
+            <p className="mx-auto mt-4 w-fit border border-pink-400/40 bg-pink-500/10 px-5 py-3 text-sm font-medium text-pink-200">
+              {c.formWaiting[locale]}
+            </p>
           </div>
         ) : (
           <>
